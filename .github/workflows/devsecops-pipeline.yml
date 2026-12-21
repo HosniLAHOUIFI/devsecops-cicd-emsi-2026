@@ -24,7 +24,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: "pip"
-          cache-dependency-path: "01_App_Demo/requirements*.txt"
+          cache-dependency-path: |
+            01_App_Demo/requirements.txt
+            01_App_Demo/requirements-dev.txt
 
       - name: Install dependencies
         run: |
@@ -37,7 +39,7 @@ jobs:
 
       - name: Run unit tests with pytest
         working-directory: 01_App_Demo
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Build Docker image
         run: docker build -t cloudnotes:ci ./01_App_Demo
