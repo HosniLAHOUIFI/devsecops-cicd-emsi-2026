@@ -121,7 +121,7 @@ jobs:
       - name: Run Bandit (Python SAST - audit mode)
         run: |
           mkdir -p reports
-          echo "=== BANDIT FINDINGS (BASELINE) ==="
+          echo "=== BANDIT FINDINGS ==="
           bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -f txt || true
           bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -f json -o reports/bandit.json || true
 
@@ -193,4 +193,123 @@ jobs:
           path: |
             reports/trivy-fs.json
             reports/trivy-fs.sarif
+          if-no-files-found: ignore
+
+  container-security:
+    name: "Phase 3 - Hadolint, Trivy Image, Syft SBOM & Cosign"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Hadolint, Trivy, Syft & Cosign
+        run: |
+          sudo curl -sSfL -o /usr/local/bin/hadolint https://github.com/hadolint/hadolint/releases/latest/download/hadolint-Linux-x86_64
+          sudo chmod +x /usr/local/bin/hadolint
+          curl -sSfL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            | sudo tar -xz -C /usr/local/bin trivy
+          curl -sSfL https://get.anchore.io/syft | sudo sh -s -- -b /usr/local/bin
+          sudo curl -sSfL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64
+          sudo chmod +x /usr/local/bin/cosign
+          hadolint --version
+          trivy --version | head -n 1
+          syft version | head -n 1
+          cosign version | head -n 2
+
+      - name: Lint Dockerfile with Hadolint (audit mode)
+        run: |
+          mkdir -p reports
+          echo "=== HADOLINT FINDINGS ==="
+          hadolint 01_App_Demo/Dockerfile || true
+          hadolint -f json 01_App_Demo/Dockerfile > reports/hadolint.json || true
+
+      - name: Build Docker image
+        run: |
+          docker build -t cloudnotes:ci ./01_App_Demo
+          docker image inspect cloudnotes:ci --format='image=cloudnotes:ci id={{.Id}} size_bytes={{.Size}}' | tee reports/image-info.txt
+
+      - name: Scan Docker image with Trivy (JSON & SARIF - audit mode)
+        run: |
+          trivy image --format json --output reports/trivy-image.json --exit-code 0 cloudnotes:ci
+          trivy image --format sarif --output reports/trivy-image.sarif --exit-code 0 cloudnotes:ci
+          python3 -c "import json; from collections import Counter; d=json.load(open('reports/trivy-image.json')); c=Counter(v.get('Severity','?') for r in d.get('Results',[]) for v in (r.get('Vulnerabilities') or [])); print('=== TRIVY IMAGE VULNS ===', dict(c))"
+
+      - name: Generate CycloneDX SBOM with Syft
+        run: |
+          syft docker:cloudnotes:ci -o cyclonedx-json=reports/sbom.cdx.json
+          python3 -c "import json; d=json.load(open('reports/sbom.cdx.json')); print('SBOM CycloneDX components:', len(d.get('components', [])))"
+
+      - name: Sign & Verify SBOM with Cosign (Sigstore keyless OIDC)
+        run: |
+          cosign sign-blob reports/sbom.cdx.json \
+            --bundle reports/sbom.cdx.sigstore.json \
+            --yes
+          cosign verify-blob reports/sbom.cdx.json \
+            --bundle reports/sbom.cdx.sigstore.json \
+            --certificate-identity-regexp="^https://github.com/HosniLAHOUIFI/devsecops-cicd-emsi-2026/.*" \
+            --certificate-oidc-issuer="https://token.actions.githubusercontent.com"
+          echo "COSIGN KEYLESS SIGNATURE VERIFIED!"
+
+      - name: Upload Trivy Image SARIF to GitHub Security
+        if: always() && hashFiles('reports/trivy-image.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/trivy-image.sarif
+          category: trivy-image
+
+      - name: Upload Container, SBOM & Cosign artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-container-sbom-cosign
+          path: |
+            reports/hadolint.json
+            reports/image-info.txt
+            reports/trivy-image.json
+            reports/trivy-image.sarif
+            reports/sbom.cdx.json
+            reports/sbom.cdx.sigstore.json
+          if-no-files-found: ignore
+
+  iac-checkov:
+    name: "Phase 3 - IaC Scan (Checkov)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Checkov
+        run: |
+          python -m pip install --upgrade pip
+          pip install checkov
+
+      - name: Run Checkov on Terraform, Docker Compose & Dockerfile
+        run: |
+          mkdir -p reports
+          echo "=== CHECKOV : TERRAFORM & DOCKER COMPOSE ==="
+          checkov -d 03_IaC_Deploy --framework terraform,docker_compose --compact --soft-fail
+          checkov -d 03_IaC_Deploy --framework terraform,docker_compose --output json --soft-fail > reports/checkov-iac.json || true
+          echo "=== CHECKOV : DOCKERFILE ==="
+          checkov -f 01_App_Demo/Dockerfile --framework dockerfile --compact --soft-fail
+          checkov -f 01_App_Demo/Dockerfile --framework dockerfile --output json --soft-fail > reports/checkov-dockerfile.json || true
+
+      - name: Upload Checkov reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-iac-checkov
+          path: |
+            reports/checkov-iac.json
+            reports/checkov-dockerfile.json
           if-no-files-found: ignore
