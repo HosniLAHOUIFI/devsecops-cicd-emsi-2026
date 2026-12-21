@@ -2,6 +2,7 @@ import hashlib
 import os
 import secrets
 import sqlite3
+import tempfile
 from flask import Flask, jsonify, render_template_string, request
 
 app = Flask(__name__)
@@ -9,7 +10,7 @@ app = Flask(__name__)
 # APRES DevSecOps : cle chargee depuis l'environnement ou generee cryptographiquement
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
-DB_PATH = os.environ.get("DB_PATH", "/tmp/cloudnotes.db")
+DB_PATH = os.environ.get("DB_PATH") or os.path.join(tempfile.gettempdir(), "cloudnotes.db")
 
 HTML_PAGE = """<!DOCTYPE html>
 <html lang="fr">

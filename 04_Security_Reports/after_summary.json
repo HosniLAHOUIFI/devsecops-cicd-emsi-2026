@@ -1,14 +1,14 @@
 {
   "state": "AFTER",
-  "image_size_mb": 109.2,
+  "image_size_mb": 119.6,
   "bandit": {
     "HIGH": 0,
-    "MEDIUM": 1,
+    "MEDIUM": 0,
     "LOW": 0,
-    "TOTAL": 1
+    "TOTAL": 0
   },
   "hadolint": {
-    "TOTAL": 2
+    "TOTAL": 0
   },
   "trivy_fs": {
     "CRITICAL": 0,
@@ -19,9 +19,9 @@
   },
   "trivy_image": {
     "CRITICAL": 0,
-    "HIGH": 2,
-    "MEDIUM": 6,
-    "LOW": 2,
-    "TOTAL": 10
+    "HIGH": 0,
+    "MEDIUM": 5,
+    "LOW": 1,
+    "TOTAL": 6
   }
 }

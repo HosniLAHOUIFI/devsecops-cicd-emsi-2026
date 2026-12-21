@@ -3,39 +3,39 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a29aee-f024-77f9-adf1-97cbfee300fb",
-  "CreatedAt": "2026-12-21T23:28:00.036525932Z",
-  "ArtifactID": "sha256:436273e664ead0c87ec355c969630d71bce5f84446a10b234de9428401015f72",
+  "ReportID": "01a29b08-d4b8-70e0-b1a5-a5563bd89be2",
+  "CreatedAt": "2026-12-21T23:56:16.9520603Z",
+  "ArtifactID": "sha256:7bc004fbf6be3750f79b68b7858ba768d83337790868b7adfeebf7d8ae3d0c49",
   "ArtifactName": "cloudnotes:after",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 78219264,
+    "Size": 85492224,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:243c428e54651d17946bbe5884e9e274af4ede30988bf84ad679e64f4edf50b2",
+    "ImageID": "sha256:e87b6d477a22b4c9fed0152e8424281e7cc620e6794b8f6021e934a3a380a90c",
     "DiffIDs": [
       "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
       "sha256:69464c27fc932cf3a62e29aacacbf3058e0cb570ebc3341757c62f2615ff5ad7",
       "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856",
       "sha256:47a4615d216252501a88ca4c41f9993de6f0514a5584b084d447e5870a62431b",
-      "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80",
-      "sha256:4b9033692dbb0660d1729de62aae426e556aacb9a8d8751d5ce3f9686ab319bf",
+      "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6",
+      "sha256:90e8510248280eacdba2f531fb3f3d156d25fe1cb575e8bc24dafd3f026ca26f",
       "sha256:4b31400c164f402a7219885c3fb58a38862a47f83b4ab6076fa9547fc9f150d6",
-      "sha256:580b2e24d3ffd3afedc25e52a4883b38226f32bf96573bbf3082f863101a1658",
-      "sha256:01a8eabe767a8200f7643b1e31f2f6e17ba5bec3639081078651dfb1a3745144"
+      "sha256:651461d69f146331d38363ad7bc860d403aa470787a4bda2ce2be7632f3f1162",
+      "sha256:a515ed97ad2f46f46bc51f2e3ac6929e89cbfd57020ca1669624fba8dea2421f"
     ],
     "RepoTags": [
       "cloudnotes:after"
     ],
     "RepoDigests": [
-      "cloudnotes@sha256:243c428e54651d17946bbe5884e9e274af4ede30988bf84ad679e64f4edf50b2"
+      "cloudnotes@sha256:e87b6d477a22b4c9fed0152e8424281e7cc620e6794b8f6021e934a3a380a90c"
     ],
     "Reference": "cloudnotes:after",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-21T23:27:45.827294448Z",
+      "created": "2026-12-21T23:56:04.916534257Z",
       "history": [
         {
           "created": "2026-11-05T18:00:28Z",
@@ -100,56 +100,56 @@
           "empty_layer": true
         },
         {
-          "created": "2026-12-21T23:27:40Z",
+          "created": "2026-12-21T23:56:04Z",
           "created_by": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DB_PATH=/tmp/cloudnotes.db",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-21T23:27:40Z",
-          "created_by": "RUN /bin/sh -c apk upgrade --no-cache     \u0026\u0026 addgroup -S appgroup     \u0026\u0026 adduser -S appuser -G appgroup # buildkit",
+          "created": "2026-12-21T23:56:04Z",
+          "created_by": "RUN /bin/sh -c apk upgrade --no-cache     \u0026\u0026 pip install --no-cache-dir --upgrade \"wheel\u003e=0.46.2\" \"jaraco.context\u003e=6.1.0\" \"setuptools\u003e=78.1.1\"     \u0026\u0026 addgroup -g 10001 -S appgroup     \u0026\u0026 adduser -u 10001 -S appuser -G appgroup # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-21T23:27:40Z",
+          "created": "2026-12-21T23:56:04Z",
           "created_by": "WORKDIR /app",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-21T23:27:45Z",
+          "created": "2026-12-21T23:56:04Z",
           "created_by": "COPY /install /usr/local # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-21T23:27:45Z",
-          "created_by": "COPY --chown=appuser:appgroup app.py . # buildkit",
+          "created": "2026-12-21T23:56:04Z",
+          "created_by": "COPY --chown=10001:10001 app.py . # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-21T23:27:45Z",
-          "created_by": "COPY --chown=appuser:appgroup static ./static # buildkit",
+          "created": "2026-12-21T23:56:04Z",
+          "created_by": "COPY --chown=10001:10001 static ./static # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-21T23:27:45Z",
-          "created_by": "USER appuser",
+          "created": "2026-12-21T23:56:04Z",
+          "created_by": "USER 10001:10001",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-21T23:27:45Z",
+          "created": "2026-12-21T23:56:04Z",
           "created_by": "EXPOSE [5000/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-21T23:27:45Z",
-          "created_by": "HEALTHCHECK {Test:[CMD-SHELL python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')\"] Interval:30s Timeout:5s StartPeriod:10s StartInterval:0s Retries:3}",
+          "created": "2026-12-21T23:56:04Z",
+          "created_by": "HEALTHCHECK {Test:[CMD python -c import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')] Interval:30s Timeout:5s StartPeriod:10s StartInterval:0s Retries:3}",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-21T23:27:45Z",
+          "created": "2026-12-21T23:56:04Z",
           "created_by": "CMD [\"gunicorn\" \"-w\" \"2\" \"-b\" \"0.0.0.0:5000\" \"--worker-tmp-dir\" \"/tmp\" \"--access-logfile\" \"-\" \"app:app\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -163,11 +163,11 @@
           "sha256:69464c27fc932cf3a62e29aacacbf3058e0cb570ebc3341757c62f2615ff5ad7",
           "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856",
           "sha256:47a4615d216252501a88ca4c41f9993de6f0514a5584b084d447e5870a62431b",
-          "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80",
-          "sha256:4b9033692dbb0660d1729de62aae426e556aacb9a8d8751d5ce3f9686ab319bf",
+          "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6",
+          "sha256:90e8510248280eacdba2f531fb3f3d156d25fe1cb575e8bc24dafd3f026ca26f",
           "sha256:4b31400c164f402a7219885c3fb58a38862a47f83b4ab6076fa9547fc9f150d6",
-          "sha256:580b2e24d3ffd3afedc25e52a4883b38226f32bf96573bbf3082f863101a1658",
-          "sha256:01a8eabe767a8200f7643b1e31f2f6e17ba5bec3639081078651dfb1a3745144"
+          "sha256:651461d69f146331d38363ad7bc860d403aa470787a4bda2ce2be7632f3f1162",
+          "sha256:a515ed97ad2f46f46bc51f2e3ac6929e89cbfd57020ca1669624fba8dea2421f"
         ]
       },
       "config": {
@@ -185,8 +185,10 @@
         ],
         "Healthcheck": {
           "Test": [
-            "CMD-SHELL",
-            "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')\""
+            "CMD",
+            "python",
+            "-c",
+            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"
           ],
           "Interval": 30000000000,
           "Timeout": 5000000000,
@@ -203,7 +205,7 @@
           "PYTHONUNBUFFERED=1",
           "DB_PATH=/tmp/cloudnotes.db"
         ],
-        "User": "appuser",
+        "User": "10001:10001",
         "WorkingDir": "/app",
         "ExposedPorts": {
           "5000/tcp": {}
@@ -233,14 +235,14 @@
         "DiffID": "sha256:47a4615d216252501a88ca4c41f9993de6f0514a5584b084d447e5870a62431b"
       },
       {
-        "Size": 11502080,
-        "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-        "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+        "Size": 18775040,
+        "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+        "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
       },
       {
         "Size": 1536,
-        "Digest": "sha256:8525002df524400896d85170ca0d0d17c0283953baea2e5e4f5a2e0b84884295",
-        "DiffID": "sha256:4b9033692dbb0660d1729de62aae426e556aacb9a8d8751d5ce3f9686ab319bf"
+        "Digest": "sha256:f71232587fb43aefebbf5f2fcee7836fabbf49f4d7416a5ad3163bc52b96652a",
+        "DiffID": "sha256:90e8510248280eacdba2f531fb3f3d156d25fe1cb575e8bc24dafd3f026ca26f"
       },
       {
         "Size": 9351680,
@@ -249,13 +251,13 @@
       },
       {
         "Size": 7168,
-        "Digest": "sha256:1d8bcecf1c2ea5dca5ed45710c21971bed6102866a6e4abb3d9c6e9c59a2201e",
-        "DiffID": "sha256:580b2e24d3ffd3afedc25e52a4883b38226f32bf96573bbf3082f863101a1658"
+        "Digest": "sha256:224c797c683634b45045bd633b8f4dea1aa69dd611f45144247ebee2b302d9ec",
+        "DiffID": "sha256:651461d69f146331d38363ad7bc860d403aa470787a4bda2ce2be7632f3f1162"
       },
       {
         "Size": 6144,
-        "Digest": "sha256:d9978ba052934fe638098d3ec6322774b72dec7c99faf73d21699a5fc42dfdff",
-        "DiffID": "sha256:01a8eabe767a8200f7643b1e31f2f6e17ba5bec3639081078651dfb1a3745144"
+        "Digest": "sha256:78fb2a1144d6ec13414f2fd195c3f4eefe32b17b9d02478f539f9be07bb2ad92",
+        "DiffID": "sha256:a515ed97ad2f46f46bc51f2e3ac6929e89cbfd57020ca1669624fba8dea2421f"
       }
     ]
   },
@@ -528,8 +530,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:c3126b6d22425c4ba1620993e7f016efc11a02b0",
           "Digests": [
@@ -562,8 +564,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:2a76ff5ecbac8122cad2cc6ddc36ed72610aee6b",
           "Digests": [
@@ -602,8 +604,8 @@
             "busybox@1.37.0-r35"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:598deadd29be55b0c61d88b0640daac2263a1759",
           "Digests": [
@@ -940,8 +942,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:ccb6b8140e96b7844e05b53ed96cf56fc521bf6a",
           "Digests": [
@@ -999,8 +1001,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:50d5a48e02c5edb6b302ad12b7e44032c100e402",
           "Digests": [
@@ -1106,8 +1108,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:d83228b73d414705c7bf3b97ff4b2611211b69dc",
           "Digests": [
@@ -1149,8 +1151,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:7a7d84dd86d03b2d1a9ca1556a1cf348e3fc7548",
           "Digests": [
@@ -1329,8 +1331,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:20514c8dbf0dc37e70f42e6ecfb376b699e5f7bd",
           "Digests": [
@@ -1717,8 +1719,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:34d24c54d2aaaa1cd7fef64713ced8d18a10802a",
           "Digests": [
@@ -1754,8 +1756,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:0435c81a0c356c5e2b074f4959aec0013cd824cc",
           "Digests": [
@@ -2424,8 +2426,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:6ed2d7756078e89c67006a596e56fcc1d0a7c0e8",
           "Digests": [
@@ -2459,8 +2461,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:5dda9cc16fc1b232f58a1eecb11f583dbb1e9548fb864cc7e04f44d2f1424826",
-            "DiffID": "sha256:06e756fcf278e233a180aaaa371988ce387602269709b897d5aaf3db32747f80"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
           "Digest": "sha1:e23f9ce4e32cbdd27bf1c89d84e83ba61c4290bc",
           "Digests": [
@@ -2565,6 +2567,23 @@
             "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "backports.tarfile",
+          "Identifier": {
+            "PURL": "pkg:pypi/backports.tarfile@1.2.0",
+            "UID": "d15e9bdb518e4336"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
+          },
+          "FilePath": "usr/local/lib/python3.11/site-packages/backports.tarfile-1.2.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
@@ -2689,35 +2708,18 @@
         {
           "Name": "importlib_metadata",
           "Identifier": {
-            "PURL": "pkg:pypi/importlib-metadata@8.0.0",
-            "UID": "347a36bc9e660761"
+            "PURL": "pkg:pypi/importlib-metadata@8.7.1",
+            "UID": "13858cf6789e6e4f"
           },
-          "Version": "8.0.0",
+          "Version": "8.7.1",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata-8.0.0.dist-info/METADATA",
-          "AnalyzedBy": "python-pkg"
-        },
-        {
-          "Name": "inflect",
-          "Identifier": {
-            "PURL": "pkg:pypi/inflect@7.3.1",
-            "UID": "51e7d1c898b69383"
-          },
-          "Version": "7.3.1",
-          "Licenses": [
-            "MIT"
-          ],
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/inflect-7.3.1.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
@@ -2738,106 +2740,88 @@
           "AnalyzedBy": "python-pkg"
         },
         {
-          "Name": "jaraco.collections",
+          "Name": "jaraco.context",
           "Identifier": {
-            "PURL": "pkg:pypi/jaraco.collections@5.1.0",
-            "UID": "b2e77b8a0b175ddd"
+            "PURL": "pkg:pypi/jaraco.context@6.1.0",
+            "UID": "edc994527cc192be"
           },
-          "Version": "5.1.0",
+          "Version": "6.1.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.collections-5.1.0.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
           "Name": "jaraco.context",
           "Identifier": {
-            "PURL": "pkg:pypi/jaraco.context@5.3.0",
-            "UID": "d6550b81e52efabe"
+            "PURL": "pkg:pypi/jaraco.context@6.1.2",
+            "UID": "f08712495709d2cf"
           },
-          "Version": "5.3.0",
+          "Version": "6.1.2",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/jaraco_context-6.1.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
           "Name": "jaraco.functools",
           "Identifier": {
-            "PURL": "pkg:pypi/jaraco.functools@4.0.1",
-            "UID": "f42118e4940a83a5"
+            "PURL": "pkg:pypi/jaraco.functools@4.4.0",
+            "UID": "956775410f1566c"
           },
-          "Version": "4.0.1",
+          "Version": "4.4.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.functools-4.0.1.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
           "Name": "jaraco.text",
           "Identifier": {
-            "PURL": "pkg:pypi/jaraco.text@3.12.1",
-            "UID": "cac1fcd2d9755e50"
+            "PURL": "pkg:pypi/jaraco.text@4.0.0",
+            "UID": "3aaeb4b03ffe92df"
           },
-          "Version": "3.12.1",
+          "Version": "4.0.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.text-3.12.1.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
           "Name": "more-itertools",
           "Identifier": {
-            "PURL": "pkg:pypi/more-itertools@10.3.0",
-            "UID": "cab6d07375997e08"
+            "PURL": "pkg:pypi/more-itertools@10.8.0",
+            "UID": "48768e529734d939"
           },
-          "Version": "10.3.0",
+          "Version": "10.8.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/more_itertools-10.3.0.dist-info/METADATA",
-          "AnalyzedBy": "python-pkg"
-        },
-        {
-          "Name": "packaging",
-          "Identifier": {
-            "PURL": "pkg:pypi/packaging@24.2",
-            "UID": "dd0943476d1773a8"
-          },
-          "Version": "24.2",
-          "Licenses": [
-            "Apache-2.0",
-            "BSD-3-Clause"
-          ],
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/packaging-24.2.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
@@ -2855,6 +2839,23 @@
             "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/packaging-26.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "packaging",
+          "Identifier": {
+            "PURL": "pkg:pypi/packaging@26.3",
+            "UID": "9c8d2cb1f0f6c920"
+          },
+          "Version": "26.3",
+          "Licenses": [
+            "Apache-2.0 OR BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
+          },
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/packaging-26.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
@@ -2877,18 +2878,18 @@
         {
           "Name": "platformdirs",
           "Identifier": {
-            "PURL": "pkg:pypi/platformdirs@4.2.2",
-            "UID": "f93e5b8c438aeaf6"
+            "PURL": "pkg:pypi/platformdirs@4.4.0",
+            "UID": "9fc9cafc0ba1e5f2"
           },
-          "Version": "4.2.2",
+          "Version": "4.4.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/platformdirs-4.2.2.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
@@ -2911,66 +2912,35 @@
         {
           "Name": "setuptools",
           "Identifier": {
-            "PURL": "pkg:pypi/setuptools@79.0.1",
-            "UID": "a34f48aa76be299c"
+            "PURL": "pkg:pypi/setuptools@84.2.1",
+            "UID": "620e0db5408cd993"
           },
-          "Version": "79.0.1",
+          "Version": "84.2.1",
+          "Licenses": [
+            "MIT"
+          ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools-79.0.1.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools-84.2.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
           "Name": "tomli",
           "Identifier": {
-            "PURL": "pkg:pypi/tomli@2.0.1",
-            "UID": "53abaa0d00072d9e"
+            "PURL": "pkg:pypi/tomli@2.4.0",
+            "UID": "15a5f24fd31bc7ab"
           },
-          "Version": "2.0.1",
+          "Version": "2.4.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/tomli-2.0.1.dist-info/METADATA",
-          "AnalyzedBy": "python-pkg"
-        },
-        {
-          "Name": "typeguard",
-          "Identifier": {
-            "PURL": "pkg:pypi/typeguard@4.3.0",
-            "UID": "f19abdf9377301a1"
-          },
-          "Version": "4.3.0",
-          "Licenses": [
-            "MIT"
-          ],
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/typeguard-4.3.0.dist-info/METADATA",
-          "AnalyzedBy": "python-pkg"
-        },
-        {
-          "Name": "typing_extensions",
-          "Identifier": {
-            "PURL": "pkg:pypi/typing-extensions@4.12.2",
-            "UID": "4b1f19157aef399d"
-          },
-          "Version": "4.12.2",
-          "Licenses": [
-            "Python Software Foundation License"
-          ],
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/typing_extensions-4.12.2.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
@@ -2993,118 +2963,56 @@
         {
           "Name": "wheel",
           "Identifier": {
-            "PURL": "pkg:pypi/wheel@0.45.1",
-            "UID": "68d1f5691b386b62"
-          },
-          "Version": "0.45.1",
-          "Licenses": [
-            "MIT"
-          ],
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA",
-          "AnalyzedBy": "python-pkg"
-        },
-        {
-          "Name": "wheel",
-          "Identifier": {
             "PURL": "pkg:pypi/wheel@0.46.3",
-            "UID": "28350f0a99874b2b"
+            "UID": "d6b0d1d43f8ebc8"
           },
           "Version": "0.46.3",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/wheel-0.46.3.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "wheel",
+          "Identifier": {
+            "PURL": "pkg:pypi/wheel@0.48.0",
+            "UID": "a78ef4f51bed8cfc"
+          },
+          "Version": "0.48.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
+          },
+          "FilePath": "usr/local/lib/python3.11/site-packages/wheel-0.48.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         },
         {
           "Name": "zipp",
           "Identifier": {
-            "PURL": "pkg:pypi/zipp@3.19.2",
-            "UID": "92d9047d0b817060"
+            "PURL": "pkg:pypi/zipp@3.23.0",
+            "UID": "b79ddb0965627a29"
           },
-          "Version": "3.19.2",
+          "Version": "3.23.0",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
+            "Digest": "sha256:3ff5ee439c5995fbff7f13261121073c6b3afa7651024fe0651ba7b6b0e3de80",
+            "DiffID": "sha256:27fb963411dfea313bf5bed9ede880acf4ae225279295d5043aeef3f4cf109e6"
           },
-          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/zipp-3.19.2.dist-info/METADATA",
+          "FilePath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
         }
       ],
       "Vulnerabilities": [
-        {
-          "VulnerabilityID": "CVE-2026-23949",
-          "VendorIDs": [
-            "GHSA-58pv-8j8x-9vj2"
-          ],
-          "PkgName": "jaraco.context",
-          "PkgPath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA",
-          "PkgIdentifier": {
-            "PURL": "pkg:pypi/jaraco.context@5.3.0",
-            "UID": "d6550b81e52efabe"
-          },
-          "InstalledVersion": "5.3.0",
-          "FixedVersion": "6.1.0",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-23949",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory pip",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
-          },
-          "Fingerprint": "sha256:e31a5fb9550fc823f66302cf7953a113117c03e320629c2a1d916cb4a944574b",
-          "Title": "jaraco.context: jaraco.context: Path traversal via malicious tar archives",
-          "Description": "jaraco.context, an open-source software package that provides some useful decorators and context managers, has a Zip Slip path traversal vulnerability in the `jaraco.context.tarball()` function starting in version 5.2.0 and prior to version 6.1.0. The vulnerability may allow attackers to extract files outside the intended extraction directory when malicious tar archives are processed. The strip_first_component filter splits the path on the first `/` and extracts the second component, while allowing `../` sequences. Paths like `dummy_dir/../../etc/passwd` become `../../etc/passwd`. Note that this suffers from a nested tarball attack as well with multi-level tar files such as `dummy_dir/inner.tar.gz`, where the inner.tar.gz includes a traversal `dummy_dir/../../config/.env` that also gets translated to `../../config/.env`. Version 6.1.0 contains a patch for the issue.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-22"
-          ],
-          "VendorSeverity": {
-            "ghsa": 3,
-            "redhat": 3,
-            "ubuntu": 2
-          },
-          "CVSS": {
-            "ghsa": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
-              "V3Score": 8.6
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
-              "V3Score": 8.6
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-23949",
-            "https://advisory.echohq.com/cve/CVE-2026-23949",
-            "https://github.com/jaraco/jaraco.context",
-            "https://github.com/jaraco/jaraco.context/blob/main/jaraco/context/__init__.py#L74-L91",
-            "https://github.com/jaraco/jaraco.context/commit/7b26a42b525735e4085d2e994e13802ea339d5f9",
-            "https://github.com/jaraco/jaraco.context/security/advisories/GHSA-58pv-8j8x-9vj2",
-            "https://github.com/pypa/setuptools/blob/main/setuptools/_vendor/jaraco/context.py#L55-L76",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-23949",
-            "https://ubuntu.com/security/notices/USN-7979-1",
-            "https://www.cve.org/CVERecord?id=CVE-2026-23949"
-          ],
-          "PublishedDate": "2026-01-20T01:15:57.723Z",
-          "LastModifiedDate": "2026-06-17T10:22:20.2Z"
-        },
         {
           "VulnerabilityID": "CVE-2025-8869",
           "VendorIDs": [
@@ -3130,7 +3038,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:8a3208912fc89f488c23b0a9f1b99d8d499240c04bd95fedd9c4dc30b20ea85f",
+          "Fingerprint": "sha256:012fc17279094c3ef1bfce977c0c05204a8956610e47a00b80159e562a1eb6da",
           "Title": "pip: pip missing checks on symbolic link extraction",
           "Description": "When extracting a tar archive pip may not check symbolic links point into the extraction directory if the tarfile module doesn't implement PEP 706.\nNote that upgrading pip to a \"fixed\" version for this vulnerability doesn't fix all known vulnerabilities that are remediated by using a Python version that implements PEP 706.\n\nNote that this is a vulnerability in pip's fallback implementation of tar extraction for Python versions that don't implement PEP 706\nand therefore are not secure to all vulnerabilities in the Python 'tarfile' module. If you're using a Python version that implements PEP 706\nthen pip doesn't use the \"vulnerable\" fallback code.\n\nMitigations include upgrading to a version of pip that includes the fix, upgrading to a Python version that implements PEP 706 (Python \u003e=3.9.17, \u003e=3.10.12, \u003e=3.11.4, or \u003e=3.12),\napplying the linked patch, or inspecting source distributions (sdists) before installation as is already a best-practice.",
           "Severity": "MEDIUM",
@@ -3193,7 +3101,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:697784d070261a900f986700bfbcfbaf2e5e89a7fcfb446b91f9a4cb1012f62b",
+          "Fingerprint": "sha256:e102db04595bca9f736ef998c899585e3b5c813b8e57d7d004ad15c0e01f1246",
           "Title": "pip: pip: Arbitrary file installation via malicious package indexes",
           "Description": "pip would incorrectly handle doubly-encoded package URLs from indexes allowing for files to be installed to arbitrary locations on disk even when installing wheels.\n\n\n\n\nThis vulnerability requires downloading or installing a package from a malicious package index to succeed, malicious packages alone are not able to exploit this vulnerability. Note that this vulnerability only materially impacts users running `pip download` with the `--only-binary` option as installing source distributions from an untrusted index is already an unsafe operation that executes code during install time.",
           "Severity": "MEDIUM",
@@ -3264,7 +3172,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:d3f8eb37311d724aafb01f90ea93922ceca60449dc3f482cdbc55572c5092b40",
+          "Fingerprint": "sha256:f220c1c92faa7323e286f7a7d95c8b468cc37e1b1c59ab3e93930d3f28a09b34",
           "Title": "pip: pip: Incorrect file installation due to improper archive handling",
           "Description": "pip handles concatenated tar and ZIP files as ZIP files regardless of filename or whether a file is both a tar and ZIP file. This behavior could result in confusing installation behavior, such as installing \"incorrect\" files according to the filename of the archive. New behavior only proceeds with installation if the file identifies uniquely as a ZIP or tar archive, not as both.",
           "Severity": "MEDIUM",
@@ -3330,7 +3238,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:fd68e30874a2233f0d975c79d606e359d50e62dc5b336e5e1e1f6db18f5bd52e",
+          "Fingerprint": "sha256:0d5f34715b0b51503b13ece40115784a824b4de08f60cbdf309d5bf5b79d91c3",
           "Title": "pip: pip: Arbitrary code execution or information disclosure via malicious wheel package installation",
           "Description": "pip prior to version 26.1 would run self-update check functionality after installing wheel files which required importing well-known Python modules names. These module imports were intentionally deferred to increase startup time of the pip CLI. The patch changes self-update functionality to run before wheels are installed to prevent newly-installed modules from being imported shortly after the installation of a wheel package. Users should still review package contents prior to installation.",
           "Severity": "MEDIUM",
@@ -3395,7 +3303,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:d62fd16d9c90b905e23eb8855477373a64a4d65601626f3ebdf7891f6a7bb429",
+          "Fingerprint": "sha256:7067a199474f20f6a17053063ee9c784fd8f06c40b5108945c18719145869018",
           "Title": "python-pip: Path traversal via malicious entry point name in pip wheel installation allows arbitrary file overwrite",
           "Description": "pip would treat console_scripts and gui_scripts as paths instead of file names without sanitizing the resolved absolute path to the installation directory, leading to entry points being installed outside the installation directory.",
           "Severity": "MEDIUM",
@@ -3517,7 +3425,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:580f5e48bb1b2c2cff2717b22d0d483d05a79bf1549f83886230681dbc179d60",
+          "Fingerprint": "sha256:f97889aaf760dee0027e3d249ae07165379d11ff9dbce453e579a83822e740ca",
           "Title": "pip: pip: Information disclosure via path traversal when installing crafted wheel archives",
           "Description": "When pip is installing and extracting a maliciously crafted wheel archive, files may be extracted outside the installation directory. The path traversal is limited to prefixes of the installation directory, thus isn't able to inject or overwrite executable files in typical situations.",
           "Severity": "LOW",
@@ -3556,249 +3464,6 @@
           ],
           "PublishedDate": "2026-02-02T15:16:30.51Z",
           "LastModifiedDate": "2026-06-17T10:16:21.7Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-59890",
-          "VendorIDs": [
-            "GHSA-h35f-9h28-mq5c"
-          ],
-          "PkgName": "setuptools",
-          "PkgPath": "usr/local/lib/python3.11/site-packages/setuptools-79.0.1.dist-info/METADATA",
-          "PkgIdentifier": {
-            "PURL": "pkg:pypi/setuptools@79.0.1",
-            "UID": "a34f48aa76be299c"
-          },
-          "InstalledVersion": "79.0.1",
-          "FixedVersion": "83.0.0",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-59890",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory pip",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
-          },
-          "Fingerprint": "sha256:3a157c15177fae58382f134df71f5c7b0974ad265787cecb2a026abc96e6e585",
-          "Title": "setuptools: setuptools: MANIFEST.in exclusion bypass in sdist via Unicode normalization collision (NFC/NFD)",
-          "Description": "setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude, and prune directives by matching compiled glob patterns against on-disk file names without Unicode normalization, so on macOS APFS or HFS+ an NFD file name could bypass an NFC exclusion rule and be packed into a source distribution. This issue is fixed in version 83.0.0.",
-          "Severity": "MEDIUM",
-          "CweIDs": [
-            "CWE-176",
-            "CWE-697"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "bitnami": 2,
-            "ghsa": 2,
-            "redhat": 2,
-            "ubuntu": 2
-          },
-          "CVSS": {
-            "bitnami": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
-              "V3Score": 6.1
-            },
-            "ghsa": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
-              "V3Score": 6.1
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
-              "V3Score": 6.1
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-59890",
-            "https://advisory.echohq.com/cve/CVE-2026-59890",
-            "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2026-3447.yaml",
-            "https://github.com/pypa/setuptools",
-            "https://github.com/pypa/setuptools/commit/dd9f436a36486b4cb8a4c70a2321548b0be09b8f",
-            "https://github.com/pypa/setuptools/releases/tag/v83.0.0",
-            "https://github.com/pypa/setuptools/security/advisories/GHSA-h35f-9h28-mq5c",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-59890",
-            "https://ubuntu.com/security/notices/USN-9840-1",
-            "https://www.cve.org/CVERecord?id=CVE-2026-59890"
-          ],
-          "PublishedDate": "2026-07-08T17:17:27.02Z",
-          "LastModifiedDate": "2026-10-25T17:10:00.197Z"
-        },
-        {
-          "VulnerabilityID": "GHSA-xmj3-9gf7-h52w",
-          "PkgName": "setuptools",
-          "PkgPath": "usr/local/lib/python3.11/site-packages/setuptools-79.0.1.dist-info/METADATA",
-          "PkgIdentifier": {
-            "PURL": "pkg:pypi/setuptools@79.0.1",
-            "UID": "a34f48aa76be299c"
-          },
-          "InstalledVersion": "79.0.1",
-          "FixedVersion": "84.1.0",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory pip",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
-          },
-          "Fingerprint": "sha256:32afbb06679e89cae604de4b7ec44e733544dc062d952a85533808a2fff5e39a",
-          "Title": "setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
-          "Description": "### Summary\n\nOn Windows, attacker-controlled content in a wheel's\n`.dist-info/namespace_packages.txt` can cause setuptools' legacy wheel\ninstallation path to create an `__init__.py` outside the requested\n`destination_eggdir`.\n\nThe attacker can influence the destination path, but not the contents of\nthe created file.\n\n### Details\n\nTested setuptools commit:\n\n`6ead555c5fb29bc57fe6105b1bffc163f56fd558`\n\nRelevant source:\n\n`setuptools/wheel.py`\n\nSHA-256:\n\n`359b7e0d5dd8c3135653abe08a8ed5dc0352eadfd7df22cb5e2b5303b7c3cafd`\n\nThe relevant call path is:\n\n`Wheel(wheel_path).install_as_egg(destination)`\n→ `_install_as_egg`\n→ `_convert_metadata`\n→ `_fix_namespace_packages`\n\nA wheel can provide attacker-controlled content in:\n\n`\u003cdistribution\u003e.dist-info/namespace_packages.txt`\n\nThe namespace value is eventually used approximately as:\n\n```python\nmod_dir = os.path.join(destination_eggdir, *mod.split('.'))\nmod_init = os.path.join(mod_dir, '__init__.py')\n\nIf mod is a Windows drive-qualified absolute path containing no dots,\nmod.split('.') preserves it as a single component.\nOn Windows, os.path.join(destination_eggdir, absolute_component) discards\nthe original base directory and resolves to the attacker-supplied absolute\npath.\nThe existing wheel filename and ZIP traversal checks do not validate this\nmetadata value before it is subsequently interpreted as a filesystem path.\n\n```markdown\n### PoC\n\nThe reproduction was performed entirely inside a disposable temporary\ndirectory.\n\nLayout:\n\n```text\nsandbox/\n    destination/\n    outside/\n    input/\n    canary.txt\n```\n\nA synthetic wheel was created containing:\n\n`demo_pkg-1.0.dist-info/namespace_packages.txt`\n\nwhose content was the absolute path of:\n\n`sandbox\\outside`\n\nThe real acquired setuptools implementation was then invoked:\n\n```python\nsetuptools.wheel.Wheel(synthetic_wheel).install_as_egg(\n    sandbox_destination\n)\n```\n\nThe operation completed without exception.\n\nExpected metadata was created under:\n\n`sandbox\\destination\\EGG-INFO`\n\nbut setuptools also created:\n\n`sandbox\\outside\\__init__.py`\n\nThe file did not exist before execution.\n\nIts contents were:\n\n```python\n__import__('pkg_resources').declare_namespace(__name__)\n```\n\nThe unrelated canary remained byte-identical.\n\nThe sandbox was deleted after recording the evidence.\n```\n\n\n### Impact\n\nA crafted wheel can cause setuptools to create a fixed-content\n`__init__.py` outside the intended installation directory at a\nfilesystem path influenced by the wheel, with the permissions of the\nprocess performing the installation.\n\nThe demonstrated reproduction required the target parent directory to\nalready exist.",
-          "Severity": "LOW",
-          "VendorSeverity": {
-            "ghsa": 1
-          },
-          "CVSS": {
-            "ghsa": {
-              "V40Vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:A/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
-              "V40Score": 1
-            }
-          },
-          "References": [
-            "https://advisory.echohq.com/cve/GHSA-xmj3-9gf7-h52w",
-            "https://github.com/advisories/GHSA-xmj3-9gf7-h52w",
-            "https://github.com/pypa/setuptools",
-            "https://github.com/pypa/setuptools/commit/6d07b8d17890dda58d944ac51e58f54af92d52af",
-            "https://github.com/pypa/setuptools/pull/5329",
-            "https://github.com/pypa/setuptools/releases/tag/v84.1.0",
-            "https://github.com/pypa/setuptools/security/advisories/GHSA-xmj3-9gf7-h52w"
-          ],
-          "PublishedDate": "2026-10-23T21:44:11Z",
-          "LastModifiedDate": "2026-10-23T21:44:11Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-24049",
-          "VendorIDs": [
-            "GHSA-8rrh-rw8j-w5fx"
-          ],
-          "PkgName": "wheel",
-          "PkgPath": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA",
-          "PkgIdentifier": {
-            "PURL": "pkg:pypi/wheel@0.45.1",
-            "UID": "68d1f5691b386b62"
-          },
-          "InstalledVersion": "0.45.1",
-          "FixedVersion": "0.46.2",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:ffce9e6de4b9b2db20249d465ac3e18042e2a1a786147a810b3c8900f45b6f55",
-            "DiffID": "sha256:b9e68eb257198f44d72acb80c8a75c0c7a2b11373d960fcbab891d9625a8b856"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-24049",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory pip",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
-          },
-          "Fingerprint": "sha256:26cab47a6d517d6047ef54a597c197f4989e32a1dc3f101de667e424942de66b",
-          "Title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
-          "Description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mishandling of file permissions after extraction. The logic blindly trusts the filename from the archive header for the chmod operation, even though the extraction process itself might have sanitized the path. Attackers can craft a malicious wheel file that, when unpacked, changes the permissions of critical system files (e.g., /etc/passwd, SSH keys, config files), allowing for Privilege Escalation or arbitrary code execution by modifying now-writable scripts. This issue has been fixed in version 0.46.2.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-22",
-            "CWE-732"
-          ],
-          "VendorSeverity": {
-            "alma": 3,
-            "amazon": 3,
-            "azure": 2,
-            "cbl-mariner": 2,
-            "ghsa": 3,
-            "nvd": 2,
-            "oracle-oval": 3,
-            "redhat": 3,
-            "rocky": 3,
-            "ubuntu": 2
-          },
-          "CVSS": {
-            "ghsa": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-              "V3Score": 7.1
-            },
-            "nvd": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-              "V3Score": 5.5
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-              "V3Score": 7.1
-            }
-          },
-          "References": [
-            "https://access.redhat.com/errata/RHSA-2026:10184",
-            "https://access.redhat.com/errata/RHSA-2026:13545",
-            "https://access.redhat.com/errata/RHSA-2026:14020",
-            "https://access.redhat.com/errata/RHSA-2026:1504",
-            "https://access.redhat.com/errata/RHSA-2026:17599",
-            "https://access.redhat.com/errata/RHSA-2026:1902",
-            "https://access.redhat.com/errata/RHSA-2026:1939",
-            "https://access.redhat.com/errata/RHSA-2026:1942",
-            "https://access.redhat.com/errata/RHSA-2026:19712",
-            "https://access.redhat.com/errata/RHSA-2026:20089",
-            "https://access.redhat.com/errata/RHSA-2026:2090",
-            "https://access.redhat.com/errata/RHSA-2026:2106",
-            "https://access.redhat.com/errata/RHSA-2026:2139",
-            "https://access.redhat.com/errata/RHSA-2026:2675",
-            "https://access.redhat.com/errata/RHSA-2026:2681",
-            "https://access.redhat.com/errata/RHSA-2026:2694",
-            "https://access.redhat.com/errata/RHSA-2026:2695",
-            "https://access.redhat.com/errata/RHSA-2026:2710",
-            "https://access.redhat.com/errata/RHSA-2026:2754",
-            "https://access.redhat.com/errata/RHSA-2026:2762",
-            "https://access.redhat.com/errata/RHSA-2026:2823",
-            "https://access.redhat.com/errata/RHSA-2026:2865",
-            "https://access.redhat.com/errata/RHSA-2026:2866",
-            "https://access.redhat.com/errata/RHSA-2026:2900",
-            "https://access.redhat.com/errata/RHSA-2026:2925",
-            "https://access.redhat.com/errata/RHSA-2026:3461",
-            "https://access.redhat.com/errata/RHSA-2026:3462",
-            "https://access.redhat.com/errata/RHSA-2026:3713",
-            "https://access.redhat.com/errata/RHSA-2026:3782",
-            "https://access.redhat.com/errata/RHSA-2026:3958",
-            "https://access.redhat.com/errata/RHSA-2026:3959",
-            "https://access.redhat.com/errata/RHSA-2026:3960",
-            "https://access.redhat.com/errata/RHSA-2026:4185",
-            "https://access.redhat.com/errata/RHSA-2026:4215",
-            "https://access.redhat.com/errata/RHSA-2026:4271",
-            "https://access.redhat.com/errata/RHSA-2026:4942",
-            "https://access.redhat.com/errata/RHSA-2026:5119",
-            "https://access.redhat.com/errata/RHSA-2026:61628",
-            "https://access.redhat.com/errata/RHSA-2026:6192",
-            "https://access.redhat.com/errata/RHSA-2026:62115",
-            "https://access.redhat.com/errata/RHSA-2026:6555",
-            "https://access.redhat.com/errata/RHSA-2026:6562",
-            "https://access.redhat.com/errata/RHSA-2026:6565",
-            "https://access.redhat.com/errata/RHSA-2026:7250",
-            "https://access.redhat.com/security/cve/CVE-2026-24049",
-            "https://advisory.echohq.com/cve/CVE-2026-24049",
-            "https://bugzilla.redhat.com/2431959",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2431959",
-            "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-24049",
-            "https://errata.almalinux.org/9/ALSA-2026-1939.html",
-            "https://errata.rockylinux.org/RLSA-2026:1939",
-            "https://github.com/pypa/wheel",
-            "https://github.com/pypa/wheel/commit/7a7d2de96b22a9adf9208afcc9547e1001569fef",
-            "https://github.com/pypa/wheel/commit/934fe177ff912c8e03d5ae951d3805e1fd90ba5e",
-            "https://github.com/pypa/wheel/releases/tag/0.46.2",
-            "https://github.com/pypa/wheel/security/advisories/GHSA-8rrh-rw8j-w5fx",
-            "https://linux.oracle.com/cve/CVE-2026-24049.html",
-            "https://linux.oracle.com/errata/ELSA-2026-2090.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-24049",
-            "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-24049.json",
-            "https://ubuntu.com/security/notices/USN-8221-1",
-            "https://www.cve.org/CVERecord?id=CVE-2026-24049"
-          ],
-          "PublishedDate": "2026-01-22T05:16:23.157Z",
-          "LastModifiedDate": "2026-09-10T13:17:45.017Z"
         }
       ]
     }
