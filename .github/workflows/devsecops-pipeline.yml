@@ -74,7 +74,7 @@ jobs:
       - name: Install Gitleaks v8.21.2
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz \
-            | tar -xz -C /usr/local/bin gitleaks
+            | sudo tar -xz -C /usr/local/bin gitleaks
           gitleaks version
 
       - name: Run Gitleaks secret scan
@@ -165,41 +165,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Create reports directory
-        run: mkdir -p reports
-
-      - name: Trivy FS scan (JSON summary)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: "fs"
-          scan-ref: "01_App_Demo"
-          scanners: "vuln,license"
-          format: "json"
-          output: "reports/trivy-fs.json"
-          exit-code: "0"
-
-      - name: Trivy FS scan (SARIF for GitHub Security)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: "fs"
-          scan-ref: "01_App_Demo"
-          scanners: "vuln,license"
-          format: "sarif"
-          output: "reports/trivy-fs.sarif"
-          exit-code: "0"
-
-      - name: Print Trivy FS summary
+      - name: Install official Trivy CLI v0.77.0
         run: |
-          python3 -c "
-          import json
-          from collections import Counter
-          data = json.load(open('reports/trivy-fs.json'))
-          vulns = Counter()
-          for res in data.get('Results', []):
-              for v in res.get('Vulnerabilities') or []:
-                  vulns[v.get('Severity', 'UNKNOWN')] += 1
-          print('=== TRIVY FS VULNERABILITIES ===', dict(vulns))
-          "
+          curl -sSfL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            | sudo tar -xz -C /usr/local/bin trivy
+          trivy --version
+
+      - name: Run Trivy FS scan (JSON & SARIF - audit mode)
+        run: |
+          mkdir -p reports
+          trivy fs --scanners vuln,license --format json --output reports/trivy-fs.json --exit-code 0 01_App_Demo
+          trivy fs --scanners vuln,license --format sarif --output reports/trivy-fs.sarif --exit-code 0 01_App_Demo
+          python3 -c "import json; from collections import Counter; d=json.load(open('reports/trivy-fs.json')); c=Counter(v.get('Severity','?') for r in d.get('Results',[]) for v in (r.get('Vulnerabilities') or [])); print('=== TRIVY FS VULNS ===', dict(c))"
 
       - name: Upload Trivy FS SARIF to GitHub Security
         if: always() && hashFiles('reports/trivy-fs.sarif') != ''
