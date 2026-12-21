@@ -122,7 +122,7 @@ jobs:
         run: |
           mkdir -p reports
           echo "=== BANDIT FINDINGS ==="
-          bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -f txt || true
+          bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -ll -f txt
           bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -f json -o reports/bandit.json || true
 
       - name: Run Semgrep (OWASP rules - SARIF)
@@ -174,7 +174,7 @@ jobs:
       - name: Run Trivy FS scan (JSON & SARIF - audit mode)
         run: |
           mkdir -p reports
-          trivy fs --scanners vuln,license --format json --output reports/trivy-fs.json --exit-code 0 01_App_Demo
+          trivy fs --scanners vuln,license --severity CRITICAL,HIGH --ignore-unfixed --format json --output reports/trivy-fs.json --exit-code 1 01_App_Demo
           trivy fs --scanners vuln,license --format sarif --output reports/trivy-fs.sarif --exit-code 0 01_App_Demo
           python3 -c "import json; from collections import Counter; d=json.load(open('reports/trivy-fs.json')); c=Counter(v.get('Severity','?') for r in d.get('Results',[]) for v in (r.get('Vulnerabilities') or [])); print('=== TRIVY FS VULNS ===', dict(c))"
 
@@ -235,7 +235,7 @@ jobs:
 
       - name: Scan Docker image with Trivy (JSON & SARIF - audit mode)
         run: |
-          trivy image --format json --output reports/trivy-image.json --exit-code 0 cloudnotes:ci
+          trivy image --severity CRITICAL,HIGH --ignore-unfixed --format json --output reports/trivy-image.json --exit-code 1 cloudnotes:ci
           trivy image --format sarif --output reports/trivy-image.sarif --exit-code 0 cloudnotes:ci
           python3 -c "import json; from collections import Counter; d=json.load(open('reports/trivy-image.json')); c=Counter(v.get('Severity','?') for r in d.get('Results',[]) for v in (r.get('Vulnerabilities') or [])); print('=== TRIVY IMAGE VULNS ===', dict(c))"
 
@@ -378,3 +378,34 @@ jobs:
             reports/zap-report.html
             reports/zap-report.json
           if-no-files-found: ignore
+
+  quality-gate:
+    name: "Phase 6 - Quality Gate (Enforced)"
+    needs: [ci-base, secrets-gitleaks, sast, sca-trivy-fs, container-security, iac-checkov, dast-zap]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Evaluate Quality Gate Policy
+        run: |
+          echo "=== RESULTATS DES CONTROLES DEVSECOPS ==="
+          echo "ci-base            : ${{ needs.ci-base.result }}"
+          echo "secrets-gitleaks   : ${{ needs.secrets-gitleaks.result }}"
+          echo "sast               : ${{ needs.sast.result }}"
+          echo "sca-trivy-fs       : ${{ needs.sca-trivy-fs.result }}"
+          echo "container-security : ${{ needs.container-security.result }}"
+          echo "iac-checkov        : ${{ needs.iac-checkov.result }}"
+          echo "dast-zap           : ${{ needs.dast-zap.result }}"
+          for r in \
+            "${{ needs.ci-base.result }}" \
+            "${{ needs.secrets-gitleaks.result }}" \
+            "${{ needs.sast.result }}" \
+            "${{ needs.sca-trivy-fs.result }}" \
+            "${{ needs.container-security.result }}" \
+            "${{ needs.iac-checkov.result }}" \
+            "${{ needs.dast-zap.result }}"; do
+            if [ "$r" != "success" ]; then
+              echo "QUALITY GATE: BLOCKED (deploiement production interdit)"
+              exit 1
+            fi
+          done
+          echo "QUALITY GATE: PASSED (artefact conforme - pret pour la production)"
