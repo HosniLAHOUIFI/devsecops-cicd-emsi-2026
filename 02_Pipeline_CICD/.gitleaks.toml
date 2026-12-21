@@ -1,0 +1,12 @@
+title = "Gitleaks Config - DevSecOps EMSI Rabat 2026-2027"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclure les captures binaires, rapports LaTeX et rapports de scan"
+paths = [
+  '''05_Captures_Rapport/.*''',
+  '''06_Rapport_LaTeX/.*''',
+  '''reports/.*'''
+]

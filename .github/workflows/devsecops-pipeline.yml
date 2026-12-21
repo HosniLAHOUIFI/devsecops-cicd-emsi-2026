@@ -60,3 +60,160 @@ jobs:
           docker logs smoke-test
           docker rm -f smoke-test
           exit 1
+
+  secrets-gitleaks:
+    name: "Phase 2 - Secret Scan (Gitleaks)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout full Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks v8.21.2
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Run Gitleaks secret scan
+        run: |
+          mkdir -p reports
+          gitleaks detect \
+            --source . \
+            --config 02_Pipeline_CICD/.gitleaks.toml \
+            --report-format json \
+            --report-path reports/gitleaks.json \
+            --redact \
+            --verbose \
+            --exit-code 1
+
+      - name: Upload Gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-gitleaks
+          path: reports/gitleaks.json
+          if-no-files-found: ignore
+
+  sast:
+    name: "Phase 2 - SAST (Bandit & Semgrep)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Bandit & Semgrep
+        run: |
+          python -m pip install --upgrade pip
+          pip install bandit==1.8.0 semgrep==1.95.0
+
+      - name: Run Bandit (Python SAST - audit mode)
+        run: |
+          mkdir -p reports
+          echo "=== BANDIT FINDINGS (BASELINE) ==="
+          bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -f txt || true
+          bandit -r 01_App_Demo -x 01_App_Demo/test_app.py -f json -o reports/bandit.json || true
+
+      - name: Run Semgrep (OWASP rules - SARIF)
+        run: |
+          semgrep scan \
+            --config p/python \
+            --config p/flask \
+            --config p/owasp-top-ten \
+            --metrics=off \
+            --sarif \
+            --output reports/semgrep.sarif \
+            01_App_Demo || true
+          python -c "import json; d=json.load(open('reports/semgrep.sarif')); r=d['runs'][0].get('results',[]); print(f'Semgrep findings: {len(r)}')"
+
+      - name: Upload Semgrep SARIF to GitHub Security
+        if: always() && hashFiles('reports/semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/semgrep.sarif
+          category: semgrep
+
+      - name: Upload SAST artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-sast
+          path: |
+            reports/bandit.json
+            reports/semgrep.sarif
+          if-no-files-found: ignore
+
+  sca-trivy-fs:
+    name: "Phase 2 - SCA & Licenses (Trivy fs)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Trivy FS scan (JSON summary)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "01_App_Demo"
+          scanners: "vuln,license"
+          format: "json"
+          output: "reports/trivy-fs.json"
+          exit-code: "0"
+
+      - name: Trivy FS scan (SARIF for GitHub Security)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "01_App_Demo"
+          scanners: "vuln,license"
+          format: "sarif"
+          output: "reports/trivy-fs.sarif"
+          exit-code: "0"
+
+      - name: Print Trivy FS summary
+        run: |
+          python3 -c "
+          import json
+          from collections import Counter
+          data = json.load(open('reports/trivy-fs.json'))
+          vulns = Counter()
+          for res in data.get('Results', []):
+              for v in res.get('Vulnerabilities') or []:
+                  vulns[v.get('Severity', 'UNKNOWN')] += 1
+          print('=== TRIVY FS VULNERABILITIES ===', dict(vulns))
+          "
+
+      - name: Upload Trivy FS SARIF to GitHub Security
+        if: always() && hashFiles('reports/trivy-fs.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/trivy-fs.sarif
+          category: trivy-fs
+
+      - name: Upload Trivy FS artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-trivy-fs
+          path: |
+            reports/trivy-fs.json
+            reports/trivy-fs.sarif
+          if-no-files-found: ignore
