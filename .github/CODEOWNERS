@@ -1,0 +1,7 @@
+# Revue obligatoire par le responsable securite pour toute modification critique
+*                         @HosniLAHOUIFI
+/.github/workflows/       @HosniLAHOUIFI
+/02_Pipeline_CICD/        @HosniLAHOUIFI
+/03_IaC_Deploy/           @HosniLAHOUIFI
+/01_App_Demo/Dockerfile   @HosniLAHOUIFI
+/SECURITY.md              @HosniLAHOUIFI
