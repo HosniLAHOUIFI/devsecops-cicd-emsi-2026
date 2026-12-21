@@ -297,12 +297,17 @@ jobs:
       - name: Run Checkov on Terraform, Docker Compose & Dockerfile
         run: |
           mkdir -p reports
-          echo "=== CHECKOV : TERRAFORM & DOCKER COMPOSE ==="
-          checkov -d 03_IaC_Deploy --framework terraform,docker_compose --compact --soft-fail
-          checkov -d 03_IaC_Deploy --framework terraform,docker_compose --output json --soft-fail > reports/checkov-iac.json || true
+          echo "=== DOCKER COMPOSE SYNTAX VALIDATION ==="
+          docker compose -f 03_IaC_Deploy/docker-compose.yml config -q
+          echo "Docker Compose config OK!"
+          echo "=== CHECKOV : TERRAFORM ==="
+          checkov -d 03_IaC_Deploy --framework terraform --compact --soft-fail
+          checkov -d 03_IaC_Deploy --framework terraform --output json --soft-fail > reports/checkov-iac.json || true
           echo "=== CHECKOV : DOCKERFILE ==="
           checkov -f 01_App_Demo/Dockerfile --framework dockerfile --compact --soft-fail
           checkov -f 01_App_Demo/Dockerfile --framework dockerfile --output json --soft-fail > reports/checkov-dockerfile.json || true
+          echo "=== CHECKOV : GITHUB ACTIONS ==="
+          checkov -d .github/workflows --framework github_actions --compact --soft-fail || true
 
       - name: Upload Checkov reports
         if: always()
@@ -312,4 +317,64 @@ jobs:
           path: |
             reports/checkov-iac.json
             reports/checkov-dockerfile.json
+          if-no-files-found: ignore
+
+  dast-zap:
+    name: "Phase 4 - Staging Deploy & DAST (OWASP ZAP)"
+    needs: [ci-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy staging stack via Docker Compose (IaC)
+        run: |
+          docker compose -f 03_IaC_Deploy/docker-compose.yml up -d --build
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:5000/health | grep -q '"ok"'; then
+              echo "Staging CloudNotes UP & HEALTHY!"
+              curl -s http://127.0.0.1:5000/health
+              echo ""
+              exit 0
+            fi
+            sleep 1
+          done
+          docker compose -f 03_IaC_Deploy/docker-compose.yml logs
+          exit 1
+
+      - name: Run OWASP ZAP Baseline DAST scan (audit mode)
+        run: |
+          mkdir -p reports
+          chmod 777 reports
+          set +e
+          docker run --rm --network host \
+            -v "$PWD/reports:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py \
+            -t http://127.0.0.1:5000 \
+            -r zap-report.html \
+            -J zap-report.json \
+            -I
+          ZAP_RC=$?
+          set -e
+          echo "OWASP ZAP exit code: $ZAP_RC (0=OK, 1=FAIL alerts, 2=WARN alerts, 3=ERROR)"
+          if [ "$ZAP_RC" -eq 3 ]; then
+            echo "ZAP encountered a runtime error!"
+            exit 3
+          fi
+          python3 -c "import json; d=json.load(open('reports/zap-report.json')); alerts=[a for s in d.get('site',[]) for a in s.get('alerts',[])]; print('=== ZAP ALERTS FOUND ===', len(alerts)); print('\n'.join(f'- [{a.get(\"riskdesc\")}] {a.get(\"name\")}' for a in alerts[:15]))" || true
+
+      - name: Tear down staging environment
+        if: always()
+        run: docker compose -f 03_IaC_Deploy/docker-compose.yml down
+
+      - name: Upload OWASP ZAP DAST reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-dast-zap
+          path: |
+            reports/zap-report.html
+            reports/zap-report.json
           if-no-files-found: ignore
