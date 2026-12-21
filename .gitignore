@@ -1,0 +1,44 @@
+# Secrets & cles (ne jamais committer)
+.env
+.env.*
+*.pem
+*.key
+cosign.key
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Base de donnees locale & builds
+*.db
+*.sqlite3
+*.log
+
+# Terraform local state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+
+# Rapports temporaires & LaTeX auxiliaires
+06_Rapport_LaTeX/*.aux
+06_Rapport_LaTeX/*.log
+06_Rapport_LaTeX/*.out
+06_Rapport_LaTeX/*.toc
+06_Rapport_LaTeX/*.lof
+06_Rapport_LaTeX/*.lot
+06_Rapport_LaTeX/*.fls
+06_Rapport_LaTeX/*.fdb_latexmk
+06_Rapport_LaTeX/*.synctex.gz
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
