@@ -139,6 +139,7 @@
         \textbf{Partie 4 :} & Script \textbf{mot pour mot} à apprendre par c\oe ur (5 min) \\
         \textbf{Partie 5 :} & \textbf{QCM d'entraînement (20 questions)} + corrigé détaillé \\
         \textbf{Partie 6 :} & Aide-mémoire express (chiffres clés \& questions orales) \\
+        \textbf{\color{kobad}Partie 7 :} & \textbf{\color{kobad}Revue FILE BY FILE (Mode « Kifli » ligne par ligne)} \\
       \end{tabular}
       \vspace{6pt}
     \end{minipage}%
@@ -166,7 +167,7 @@
 3. Garde la \textbf{Partie 3} ouverte pendant ta démo (toutes les commandes sont prêtes à copier-coller).\\
 4. Répète le \textbf{script de la Partie 4} à voix haute 2 ou 3 fois avec un chrono de 5 minutes.\\
 5. Fais le \textbf{QCM de la Partie 5} SANS regarder le corrigé, puis vérifie tes réponses.\\
-6. Relis la \textbf{Partie 6 (1 page)} juste avant d'entrer en salle.}
+6. Relis la \textbf{Partie 6 (1 page)} puis la \textbf{\color{kobad}Partie 7 (File by File)} — M. Jaadouni ouvre les fichiers un par un et pose des questions sur les lignes précises !}
 
 % =====================================================================
 % PARTIE 1 : COMPRENDRE LE PROJET DE A A Z
@@ -612,9 +613,111 @@ D) Une image \texttt{root} Ubuntu
 \badbox{Règle finale anti-panique}{%
 Ne dis \textbf{jamais} « je ne sais pas » tout sec. Dis : \textit{« Dans ce projet j'ai implémenté [X]. Sur ce point précis en entreprise, on utilise [Y] (ex: HashiCorp Vault, Argo CD, OPA Gatekeeper, DefectDojo) pour compléter la chaîne. »}}
 
-\vspace{0.6cm}
+% =====================================================================
+% PARTIE 7 : REVUE FILE BY FILE (MODE KIFLI - M. HATIM JAADOUNI)
+% =====================================================================
+\sectionbanner{PARTIE 7 -- Revue FILE BY FILE (Mode « Kifli »)}{Chaque fichier du dépôt, chaque ligne sensible et la réponse exacte à donner à M. Hatim Jaadouni}
+
+\badbox{Alerte importante (retour de la promo)}{%
+M. Hatim Jaadouni \textbf{passe fichier par fichier} et pose des questions précises sur le code, les flags et les choix techniques. Cette partie couvre \textbf{100\,\% des fichiers de ton dépôt GitHub} avec les vrais numéros de lignes.}
+
+\subsection{Fichiers racine (\texttt{.gitattributes}, \texttt{.gitignore}, \texttt{SECURITY.md})}
+\begin{tabular}{@{}p{3.4cm}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\textbf{Fichier \& Ligne} & \textbf{Question piège du prof} & \textbf{Ta réponse exacte (1--2 phrases)} \\
+\midrule
+\texttt{.gitattributes} L1--2 & Pourquoi \texttt{eol=lf} sauf \texttt{*.ps1} en \texttt{crlf} ? & GitHub Actions tourne sous Linux (\texttt{LF}). Forcer \texttt{LF} évite les erreurs de fin de ligne dans YAML/Docker/Python, tout en gardant \texttt{CRLF} pour PowerShell Windows. \\
+\texttt{.gitignore} L2--8 & Pourquoi ignorer \texttt{.env}, \texttt{*.key}, \texttt{cosign.key}, \texttt{*.pem} ? & Hygiène Shift Left : empêche un développeur de committer accidentellement un secret ou une clé privée. Les états Terraform (\texttt{*.tfstate}) et bases locales (\texttt{*.db}) sont aussi exclus. \\
+\texttt{SECURITY.md} & Pourquoi ne pas ignorer une alerte en silence ? & Toute exception exige une justification technique, la validation du \texttt{CODEOWNER} et une expiration de \textbf{30 jours maximum}. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Dossier \texttt{.github/} (\texttt{CODEOWNERS}, \texttt{dependabot.yml}, \texttt{scorecard.yml})}
+\begin{tabular}{@{}p{3.4cm}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\textbf{Fichier \& Ligne} & \textbf{Question piège du prof} & \textbf{Ta réponse exacte (1--2 phrases)} \\
+\midrule
+\texttt{CODEOWNERS} L2--7 & À quoi sert ce fichier sur un dépôt solo ? & Il désigne \texttt{@HosniLAHOUIFI} comme valideur obligatoire sur les chemins sensibles (workflows, IaC, \texttt{Dockerfile}, \texttt{SECURITY.md}). En équipe, on y ajoute les leads sécurité. \\
+\texttt{dependabot.yml} L3--17 & Quels écosystèmes sont surveillés ? & Trois : \texttt{pip} (\texttt{/01\_App\_Demo}), \texttt{docker} (\texttt{/01\_App\_Demo}) et \texttt{github-actions} (\texttt{/}), chaque semaine. Il a réellement ouvert \textbf{9 Pull Requests} automatiques ! \\
+\texttt{scorecard.yml} L11 & Pourquoi \texttt{permissions: read-all} ? & Moindre privilège global par défaut ; seuls les droits \texttt{security-events: write} et \texttt{id-token: write} sont accordés au job \texttt{analysis} (L17--21). \\
+\texttt{scorecard.yml} L26 & Pourquoi \texttt{persist-credentials: false} ? & Empêche le token GitHub temporaire de rester écrit dans \texttt{.git/config} sur le runner après le \texttt{checkout}. \\
+\texttt{scorecard.yml} L29 & Pourquoi un SHA de 40 caractères ? & Immutabilité cryptographique : un tag comme \texttt{@v2.6.0} peut être déplacé (cf. incident \texttt{trivy-action} mars 2026), un commit SHA ne change jamais. \\
+\texttt{scorecard.yml} L33 & Que fait \texttt{publish\_results: true} ? & Publie le score OpenSSF publiquement pour traçabilité, et upload le fichier \texttt{results.sarif} dans GitHub Code Scanning (\texttt{category: scorecard}). \\
+\bottomrule
+\end{tabular}
+
+\subsection{Le c\oe ur : \texttt{.github/workflows/devsecops-pipeline.yml} (411 lignes)}
+\begin{tabular}{@{}p{3.4cm}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\textbf{Ligne(s)} & \textbf{Question piège du prof} & \textbf{Ta réponse exacte (1--2 phrases)} \\
+\midrule
+L3--8 & Pourquoi \texttt{workflow\_dispatch} ? & Permet de relancer manuellement tout le pipeline depuis l'interface GitHub (utile pour une simulation live ou un audit ponctuel). \\
+L10--11 & Pourquoi \texttt{permissions: contents: read} ? & Moindre privilège : aucun job ne peut écrire dans le dépôt. Seuls \texttt{sast}, \texttt{sca-trivy-fs} et \texttt{container-security} ajoutent \texttt{security-events: write} pour le SARIF, et \texttt{container-security} ajoute \texttt{id-token: write} pour Cosign OIDC. \\
+L42 & Pourquoi \texttt{python -m pytest} et pas \texttt{pytest} ? & \texttt{python -m pytest} ajoute systématiquement le dossier courant à \texttt{sys.path}, évitant l'erreur \texttt{ModuleNotFoundError: No module named 'app'}. \\
+L72 & Pourquoi \texttt{fetch-depth: 0} sur Gitleaks ? & Par défaut \texttt{checkout} ne récupère que le dernier commit (\texttt{depth=1}). \texttt{0} télécharge tout l'historique Git pour détecter les secrets même supprimés ! \\
+L76 & Pourquoi \texttt{curl} Gitleaks/Trivy au lieu d'une Action ? & Zéro dépendance à une Action tierce à tag mutable (mitigation directe de l'attaque \texttt{trivy-action} de mars 2026) et zéro problème de licence en organisation. \\
+L88--90 & Que font \texttt{--redact} et \texttt{--exit-code 1} ? & \texttt{--redact} masque le secret dans le rapport JSON (évite une 2\up{e} fuite dans les logs/artifacts !) et \texttt{--exit-code 1} bloque le job dès 1 secret trouvé. \\
+L121, 174, 224, 236 & \textbf{PIÈGE :} « Pourquoi le titre dit \textit{audit mode} ?! » & J'ai conservé les libellés d'origine lors de la bascule en \textit{enforced}, mais les \textbf{commandes réelles bloquent bien} : Bandit \texttt{-ll} (L125), Trivy FS \texttt{--exit-code 1} (L177), Trivy Image \texttt{--exit-code 1} (L238). Hadolint, Semgrep, Checkov et ZAP restent consultatifs pour éviter les faux positifs bloquants. \\
+L137 & Pourquoi \texttt{--metrics=off} sur Semgrep ? & Confidentialité : désactive l'envoi de télémétrie externe vers les serveurs Semgrep. \\
+L145, 186, 263 & Pourquoi une \texttt{category:} différente sur chaque \texttt{upload-sarif} ? & Sans \texttt{category} distincte (\texttt{semgrep}, \texttt{trivy-fs}, \texttt{trivy-image}, \texttt{scorecard}), un upload SARIF écraserait les alertes de l'outil précédent ! \\
+L177--178 & Différence entre \texttt{--ignore-unfixed} et SARIF ? & Le scan bloquant (\texttt{--exit-code 1}) ne bloque que les failles \texttt{CRITICAL/HIGH} ayant un \textbf{correctif disponible} (évite de bloquer à vie sur un bug sans patch). Le SARIF garde la visibilité complète. \\
+L244--256 & Explique \texttt{cosign sign-blob} \& \texttt{verify-blob} ! & \texttt{sign-blob} demande un jeton OIDC GitHub, obtient un certificat éphémère \textbf{Fulcio}, signe \texttt{sbom.cdx.json}, inscrit la preuve dans \textbf{Rekor} et regroupe tout dans \texttt{sbom.cdx.sigstore.json}. \texttt{verify-blob} contrôle que l'émetteur est bien GitHub Actions et le dépôt est bien \texttt{HosniLAHOUIFI/devsecops-cicd-emsi-2026}. \\
+L301--310 & Pourquoi pas \texttt{--framework docker\_compose} dans Checkov ? & Checkov ne possède pas ce nom de framework : il valide \texttt{terraform}, \texttt{dockerfile} et \texttt{github\_actions}, et \texttt{docker-compose.yml} est validé par \texttt{docker compose config -q} (L301). \\
+L324 & Pourquoi \texttt{needs: [ci-base]} sur \texttt{dast-zap} ? & Inutile de déployer et d'attaquer l'application si les tests unitaires ou le build Docker échouent : on économise du temps runner. \\
+L349 & Pourquoi \texttt{chmod 777 reports} avant ZAP ? & Le conteneur ZAP tourne en utilisateur non-root (\texttt{zap}, UID 1000). Sans droit d'écriture sur le volume monté, il plante en générant \texttt{zap-report.html}. \\
+L358--365 & Que fait \texttt{-I} et pourquoi tester \texttt{ZAP\_RC -eq 3} ? & \texttt{-I} ne transforme pas les warnings ZAP en échec bloquant ; \texttt{ZAP\_RC=3} correspond à un vrai crash d'exécution (distinction alerte vs panne). \\
+L369 & Pourquoi \texttt{if: always()} sur \texttt{Tear down} ? & Garantit l'arrêt et le nettoyage du conteneur staging même si le scan ZAP échoue. \\
+L386 & \textbf{PIÈGE :} Pourquoi \texttt{if: always()} sur \texttt{quality-gate} ? & Sans \texttt{always()}, si un job amont échoue, GitHub \textbf{saute} le \texttt{quality-gate} ! Avec \texttt{always()}, il s'exécute quand même, lit tous les statuts et affiche explicitement \texttt{QUALITY GATE: BLOCKED}. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Application \texttt{01\_App\_Demo/} (\texttt{app.py}, \texttt{static/app.js}, \texttt{test\_app.py}, \texttt{Dockerfile}, \texttt{requirements.txt})}
+\begin{tabular}{@{}p{3.4cm}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\textbf{Fichier \& Ligne} & \textbf{Question piège du prof} & \textbf{Ta réponse exacte (1--2 phrases)} \\
+\midrule
+\texttt{app.py} L11 & Pourquoi \texttt{os.environ.get("SECRET\_KEY") or secrets.token\_hex(32)} ? & Évite toute clé faible codée en dur (Bandit \texttt{B105}) : lit une variable d'environnement en prod, ou génère 256 bits aléatoires cryptographiques. \\
+\texttt{app.py} L13 & Pourquoi \texttt{tempfile.gettempdir()} ? & Corrige l'alerte Bandit \texttt{B108} (chemin \texttt{/tmp} codé en dur) tout en restant compatible avec le \texttt{tmpfs} monté sur \texttt{/tmp}. \\
+\texttt{app.py} L51--61 & Que fait \texttt{@app.after\_request} ? & Injecte 6 en-têtes de sécurité sur \textbf{toutes} les réponses HTTP : \texttt{CSP} stricte (\texttt{default-src 'self'}), \texttt{nosniff} (anti-MIME sniffing), \texttt{DENY} (anti-clickjacking), \texttt{no-referrer}, \texttt{Permissions-Policy} et \texttt{no-store}. \\
+\texttt{app.py} L95 & Pourquoi \texttt{SHA-256} au lieu de \texttt{MD5} ? & \texttt{MD5} souffre de collisions pratiques (Bandit \texttt{B324} HIGH). \texttt{SHA-256} est résistant aux collisions. \\
+\texttt{app.py} L100 & \textbf{PIÈGE :} « \texttt{render\_template\_string} n'est-il pas vulnérable SSTI ? » & Pas ici : \texttt{HTML\_PAGE} est une constante Python 100\,\% statique, aucune entrée utilisateur n'y est jamais concaténée. \\
+\texttt{app.py} L120--124 & À quoi sert \texttt{allowed = \{"DevSecOps", "Cloud", "IaC"\}} ? & Validation par liste blanche (longueur max 200 car. pour le titre et catégories autorisées uniquement). \\
+\texttt{app.py} L138--143 & Comment est bloquée l'injection SQL ? & Requête \textbf{paramétrée} avec placeholder \texttt{?} : SQLite sépare strictement la structure SQL de la donnée utilisateur \texttt{pattern}. \\
+\texttt{app.py} L151--153 & Pourquoi \texttt{127.0.0.1} et \texttt{debug=False} ? & \texttt{debug=True} expose le débogueur Werkzeug (exécution de code à distance, Bandit \texttt{B201} HIGH). \texttt{127.0.0.1} évite d'écouter sur toutes les interfaces (Bandit \texttt{B104}). \\
+\texttt{static/app.js} L5, 11 & \textbf{PIÈGE :} « Tu utilises \texttt{innerHTML} L5 ! » & Uniquement pour \textbf{vider} le tableau (\texttt{''}). Toutes les données utilisateur passent par \texttt{textContent} (L9, L11, L15), ce qui empêche tout XSS stocké/réfléchi ! \\
+\texttt{test\_app.py} L6--9 & Comment éviter qu'un test pollue la vraie base ? & Grâce aux fixtures \texttt{tmp\_path} et \texttt{monkeypatch} : chaque test crée et détruit sa propre base SQLite isolée. \\
+\texttt{requirements.txt} & Pourquoi des versions exactes (\texttt{==}) et \texttt{gunicorn} ? & Builds reproductibles (zéro surprise), versions patchées validées par Dependabot. \texttt{gunicorn} remplace le serveur de dev Flask non prévu pour la prod. \\
+\texttt{Dockerfile} L2--8 & Pourquoi un build \textbf{multi-stage} Alpine ? & Sépare la phase de build (\texttt{builder}) du runtime minimal \texttt{python:3.11-alpine} : surface d'attaque et taille fortement réduites (\textbf{-42,9\,\%}). \\
+\texttt{Dockerfile} L13--14 & Pourquoi \texttt{apk upgrade} et l'upgrade de \texttt{wheel/jaraco.context/setuptools} ? & Corrige les paquets OS Alpine et élimine les \textbf{CVE-2026-23949} et \textbf{CVE-2026-24049} qui bloquaient le run \texttt{\#17}. \\
+\texttt{Dockerfile} L15--23 & Pourquoi \texttt{USER 10001:10001} et \texttt{--chown=10001:10001} ? & Exécution non-root avec UID numérique (corrige Hadolint \texttt{DL3066}) ; les fichiers appartiennent à \texttt{appuser}. \\
+\texttt{Dockerfile} L26--27 & Pourquoi \texttt{HEALTHCHECK} en notation tableau JSON ? & Corrige Hadolint \texttt{DL3025} (pas de shell intermédiaire) et permet à Docker de détecter un service bloqué. \\
+\texttt{Dockerfile} L29 & \textbf{PIÈGE :} « Pourquoi \texttt{0.0.0.0} ici alors que tu l'as retiré d'\texttt{app.py} ? » & Dans un conteneur, Gunicorn doit écouter sur l'interface du conteneur pour le port-mapping Docker ; côté hôte, \texttt{docker-compose.yml} L10 restreint à \texttt{127.0.0.1:5000:5000}. \texttt{--worker-tmp-dir /tmp} assure la compatibilité avec \texttt{read\_only: true}. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Pipeline local \& IaC (\texttt{02\_Pipeline\_CICD/} et \texttt{03\_IaC\_Deploy/})}
+\begin{tabular}{@{}p{3.4cm}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\textbf{Fichier \& Ligne} & \textbf{Question piège du prof} & \textbf{Ta réponse exacte (1--2 phrases)} \\
+\midrule
+\texttt{.gitleaks.toml} L4 & Que fait \texttt{useDefault = true} ? & Hérite de toutes les règles de détection officielles Gitleaks (AWS, GitHub, clés privées, entropie) au lieu de tout réécrire. \\
+\texttt{.gitleaks.toml} L9 & \textbf{PIÈGE :} « Pourquoi exclure \texttt{04\_Security\_Reports/} ? » & Parce que ce dossier contient nos exports JSON bruts de la baseline \texttt{v1.0} qui déclenchaient des faux positifs (extraits de rapports, aucun vrai secret). \\
+\texttt{.pre-commit-config.yaml} & Quel est le rôle de ce fichier ? & \textit{Shift Left} ultime : bloque les secrets (Gitleaks), erreurs de style (Flake8) et failles SAST (Bandit) \textbf{sur le poste du développeur} avant même le commit. \\
+\texttt{docker-compose.yml} L10 & Pourquoi \texttt{127.0.0.1:5000:5000} ? & Lie le port uniquement en boucle locale (non exposé sur le réseau Wi-Fi/LAN ou Internet). \\
+\texttt{docker-compose.yml} L13--15 & \textbf{PIÈGE :} « Si c'est \texttt{read\_only: true}, où écrit SQLite ? » & Dans \texttt{/tmp}, monté en mémoire \texttt{tmpfs} isolée (\texttt{size=64M, mode=1777}). Tout le reste du système de fichiers est immuable ! \\
+\texttt{docker-compose.yml} L16--21 & Que font \texttt{no-new-privileges}, \texttt{cap\_drop: ALL}, \texttt{cpus}/\texttt{mem\_limit} ? & Interdit l'élévation de privilèges, retire toutes les capabilities Linux, et protège l'hôte contre l'épuisement de ressources (DoS : max 0,5 CPU / 256 MB RAM). \\
+\texttt{main.tf} L39--42 & Pourquoi \texttt{map\_public\_ip\_on\_launch = false} ? & Le sous-réseau applicatif est strictement \textbf{privé} (principe Zero-Trust, aucune IP publique attribuée). \\
+\texttt{main.tf} L55--69 & \textbf{PIÈGE :} « Pourquoi \texttt{egress 0.0.0.0/0} sur le port 443 ? » & Uniquement pour les mises à jour de sécurité sortantes en HTTPS (port 443). Aucun port SSH (22) et aucun \texttt{ingress 0.0.0.0/0} ! \\
+\texttt{main.tf} L85--106 & Quelles 3 protections protègent le bucket S3 des SBOM ? & \texttt{public\_access\_block} (4 verrous anti-exposition publique), \texttt{versioning Enabled} (protection contre suppression/rançongiciel) et chiffrement serveur \texttt{AES256}. \\
+\bottomrule
+\end{tabular}
+
+\warnbox{Le réflexe n°1 quand M. Jaadouni ouvre un fichier à l'écran}{%
+Respiration calme $\rightarrow$ \textbf{1.} Dis le rôle du fichier en 1 phrase $\rightarrow$ \textbf{2.} Cite le risque sécurité évité $\rightarrow$ \textbf{3.} Pointe la ligne exacte qui protège (ex. « Ici ligne 141, requête paramétrée »). Tu vas lui donner l'impression d'un ingénieur senior !}
+
+\vspace{0.5cm}
 \begin{center}
-  {\large\bfseries\color{okgreen} Bonne soutenance, Hosni -- tu maîtrises ton projet de bout en bout !}
+  {\large\bfseries\color{okgreen} Bonne soutenance, Hosni -- même en mode « Kifli », tu connais CHAQUE ligne !}
 \end{center}
 
 \end{document}
