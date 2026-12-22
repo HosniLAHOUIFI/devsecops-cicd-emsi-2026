@@ -1,6 +1,6 @@
 # Guide de Sécurité pour les Développeurs — CloudNotes
 
-Projet DevSecOps EMSI Rabat (2026–2027) • **Hosni Lahouifi** • Module *Sécurité en Cloud* (Encadrant : **M. Jaadouni**)
+Projet DevSecOps EMSI Rabat (2026–2027) • **Hosni Lahouifi** • Module *Sécurité en Cloud* (Encadrant : **M. Hatim Jaadouni**)
 
 ---
 

@@ -2,7 +2,7 @@
 
 - **Projet :** Mise en place d'une chaîne CI/CD sécurisée (DevSecOps)
 - **Auteur :** Hosni Lahouifi (5ème année IIR — CIR)
-- **Encadrant :** M. Jaadouni
+- **Encadrant :** M. Hatim Jaadouni
 - **Module :** Sécurité en Cloud
 
 ## 1. Seuils bloquants (Quality Gates)

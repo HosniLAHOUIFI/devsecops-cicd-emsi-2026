@@ -105,7 +105,7 @@
   \begin{minipage}{0.48\textwidth}
     \begin{flushright}\large
       \textbf{\color{emsiblue}Encadré par :}\\
-      M. \textsc{Jaadouni}\\
+      M. Hatim \textsc{Jaadouni}\\
       {\small Enseignant -- Module Sécurité en Cloud}
     \end{flushright}
   \end{minipage}
@@ -120,9 +120,22 @@
 % =====================================================================
 \pagenumbering{roman}
 
+\chapter*{Dédicace}
+\addcontentsline{toc}{chapter}{Dédicace}
+\begin{center}
+\vspace*{1.5cm}
+\textit{Je dédie ce travail à ma famille et à mes parents,\\
+pour leur amour, leur patience et leur soutien inconditionnel\\
+tout au long de mon parcours d'ingénieur.}\\[1.2cm]
+\textit{À mes proches et à mes camarades de la filière CIR,\\
+pour les échanges, l'entraide et les moments partagés à l'EMSI Rabat.}\\[1.2cm]
+\textit{À toutes les personnes qui m'ont accompagné et encouragé\\
+vers la réussite de ce projet.}
+\end{center}
+
 \chapter*{Remerciements}
 \addcontentsline{toc}{chapter}{Remerciements}
-Je tiens à exprimer ma sincère gratitude à \textbf{M. Jaadouni}, encadrant du module \textit{Sécurité en Cloud} à l'\textbf{École Marocaine des Sciences de l'Ingénieur (EMSI) de Rabat}, pour la pertinence de ce sujet DevSecOps, ses orientations pédagogiques et son exigence technique tout au long de l'année universitaire 2026--2027.
+Je tiens à exprimer ma sincère gratitude à \textbf{M. Hatim Jaadouni}, encadrant du module \textit{Sécurité en Cloud} à l'\textbf{École Marocaine des Sciences de l'Ingénieur (EMSI) de Rabat}, pour la pertinence de ce sujet DevSecOps, ses orientations pédagogiques et son exigence technique tout au long de l'année universitaire 2026--2027.
 
 Mes remerciements s'adressent également à l'ensemble du corps professoral de la filière \textit{Ingénierie Informatique et Réseaux -- Spécialité Cybersécurité et Infrastructures Réseaux (CIR)} pour la qualité des enseignements dispensés durant mon cursus.
 
@@ -197,30 +210,37 @@ Le modèle DevSecOps intègre la sécurité dès les premières étapes du cycle
 \section{Référentiels normatifs}
 \begin{itemize}
   \item \textbf{OWASP SAMM} : cadre de maturité logicielle structurant la gouvernance, la conception, l'implémentation, la vérification et les opérations.
-  \item \textbf{OWASP DevSecOps Guideline \& Top 10 CI/CD Security Risks} : identification des attaques visant les pipelines (gestion des secrets, \textit{Poisoned Pipeline Execution}, intégrité des dépendances).
+  \item \textbf{OWASP DevSecOps Guideline \& Top 10 CI/CD Security Risks} : bonnes pratiques d'intégration de la sécurité dans les pipelines et cartographie des attaques ciblant le CI/CD (gestion des secrets, \textit{Poisoned Pipeline Execution}, intégrité des dépendances).
   \item \textbf{NIST SP 800-218 (SSDF)} : recommandations fédérales américaines pour un développement logiciel sécurisé et traçable.
   \item \textbf{SLSA (\textit{Supply-chain Levels for Software Artifacts})} : exigences progressives d'intégrité, de provenance et de builds reproductibles signés.
+  \item \textbf{CIS Docker Benchmark} : règles de durcissement des images et des conteneurs (utilisateur non-root, \texttt{HEALTHCHECK}, capacités minimales).
 \end{itemize}
 
 \section{Typologie des contrôles de sécurité}
 \begin{table}[H]
 \centering
 \caption{Synthèse des techniques de tests automatisés intégrées}
-\begin{tabular}{@{}p{2.7cm}p{5.5cm}p{3.6cm}p{3.2cm}@{}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.9cm}p{5.6cm}p{3.4cm}p{3.2cm}@{}}
 \toprule
 \textbf{Type} & \textbf{Objectif} & \textbf{Moment} & \textbf{Outil retenu} \\
 \midrule
 Scan de secrets & Détecter clés/tokens exposés (patterns, entropie) & \textit{pre-commit} + CI & Gitleaks v8.21.2 \\
 SAST & Analyser le code source (SQLi, MD5, configs) & CI (statique) & Bandit, Semgrep \\
-SCA / Licences & Identifier les CVE et licences dans les dépendances & CI (dépendances) & Trivy fs, Dependabot \\
+SCA / Licences & Identifier les CVE, scores CVSS/EPSS et licences & CI (dépendances) & Trivy fs, Dependabot \\
 Lint Dockerfile & Respect des bonnes pratiques CIS Docker & Build image & Hadolint \\
 Scan conteneur & Vulnérabilités OS + paquets embarqués & Post-build & Trivy image \\
 SBOM / Signature & Inventaire CycloneDX et intégrité SLSA & Post-build & Syft, Cosign OIDC \\
 Scan IaC & Mauvaises configs Terraform / Dockerfile / Actions & CI (déclaratif) & Checkov \\
+IAST & Analyse hybride par instrumentation à l'exécution & Tests d'intégration & \textit{Étude théorique} \\
 DAST & Attaquer l'app en exécution (headers, injections) & Staging actif & OWASP ZAP \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
+
+\section{Évaluation du risque : CVE, CVSS, EPSS et base NVD}
+Dans un processus de gestion des vulnérabilités industriel, chaque faille publique est identifiée par un numéro \textbf{CVE} (\textit{Common Vulnerabilities and Exposures}) et référencée dans la base \textbf{NVD} (\textit{National Vulnerability Database}). Le score \textbf{CVSS} (0 à 10) mesure sa gravité technique intrinsèque, tandis que le score \textbf{EPSS} (\textit{Exploit Prediction Scoring System}) estime la probabilité qu'elle soit réellement exploitée dans les 30 prochains jours, permettant de prioriser les correctifs les plus critiques.
 
 \section{Menaces sur la chaîne d'approvisionnement logicielle}
 L'histoire récente démontre que la chaîne CI/CD constitue une cible privilégiée : \textbf{SolarWinds} (compromission du système de build), \textbf{Codecov} (altération d'un script CI), \textbf{event-stream} (dépendance npm malveillante) et \textbf{Log4Shell} (vulnérabilité critique transitive). De manière très concrète durant la réalisation même de ce projet, l'incident réel de \textbf{mars 2026 sur \texttt{aquasecurity/trivy-action}} (détournement de tags Git mutables dont \texttt{0.28.0}, puis suppression des tags compromis) a confirmé la nécessité d'épingler les actions par \textbf{commit SHA immuable} et de privilégier les binaires officiels.
@@ -277,7 +297,7 @@ Le poste de développement (Windows, PowerShell 5.1, Python 3.13.2, Git 2.47.1, 
 \figproof{01_repo_github.png}{Dépôt GitHub initial \texttt{HosniLAHOUIFI/devsecops-cicd-emsi-2026}}{fig:repo}
 
 \section{Phase 1 -- Application CloudNotes et pipeline CI de base}
-L'application \textbf{CloudNotes} associe une interface Web, une API REST Flask et une base SQLite. Sa version initiale (\texttt{v1.0-before-devsecops}) intègre des vulnérabilités pédagogiques contrôlées (sans aucun secret réel) : injection SQL via \textit{f-string}, hachage MD5, \texttt{debug=True}, écoute \texttt{0.0.0.0}, dépendances obsolètes (\texttt{Flask 2.2.5}, \texttt{Werkzeug 2.2.3}, \texttt{Jinja2 3.1.2}, \texttt{requests 2.28.1}, \texttt{urllib3 1.26.15}) et \texttt{Dockerfile} exécuté en \texttt{root}. Le pipeline CI de base exécute \texttt{flake8}, \texttt{python -m pytest -v}, le build Docker et un \textit{smoke test} HTTP sur \texttt{/health}.
+L'application \textbf{CloudNotes} associe une interface Web, une API REST Flask et une base SQLite. Sa version initiale (\texttt{v1.0-before-devsecops}) intègre des vulnérabilités pédagogiques contrôlées (sans aucun secret réel) : injection SQL via \textit{f-string}, hachage MD5, \texttt{debug=True}, écoute \texttt{0.0.0.0}, dépendances obsolètes (\texttt{Flask 2.2.5}, \texttt{Werkzeug 2.2.3}, \texttt{Jinja2 3.1.2}, \texttt{requests 2.28.1}, \texttt{urllib3 1.26.15}) et \texttt{Dockerfile} exécuté en \texttt{root}. Le pipeline CI de base exécute \texttt{flake8}, \texttt{python -m pytest -v}, le build Docker et un \textit{smoke test} HTTP sur \texttt{/health}. Côté gestion de branches, une approche \textbf{trunk-based} allégée (branches courtes fusionnées par Pull Request vers \texttt{main}) a été retenue plutôt que \textit{GitFlow}, plus adaptée à des livraisons continues rapides et au projet individuel.
 
 \figproof{02_app_demo_running.png}{Interface Web de l'application de démonstration CloudNotes}{fig:app}
 \figproof{03_ci_base_green.png}{Validation de la Phase 1 (CI de base : lint, tests unitaires et build Docker)}{fig:ci1}
@@ -289,14 +309,14 @@ Trois jobs parallèles ont été ajoutés en mode \textit{audit} initial : \text
 \figproof{05_github_security_sarif.png}{Centralisation des alertes SARIF dans GitHub Code Scanning}{fig:sarif}
 
 \section{Phases 3 et 4 -- Conteneurs, SBOM, Cosign OIDC, IaC et DAST}
-L'infrastructure déclarative (\texttt{03\_IaC\_Deploy/}) regroupe un modèle \textbf{Terraform AWS} durci (VPC, sous-réseau privé, bucket S3 chiffré AES256, versionné et bloqué en accès public, groupe de sécurité sans SSH public) et une stack \textbf{Docker Compose} durcie (\texttt{read\_only: true}, \texttt{cap\_drop: ALL}, \texttt{no-new-privileges: true}, \texttt{tmpfs} isolé). Le job Phase 3 enchaîne \textbf{Hadolint}, \textbf{Trivy image}, \textbf{Syft} (SBOM \textbf{CycloneDX}) et la signature sans clé statique via \textbf{Sigstore Cosign v3 (OIDC)}. Le job Phase 4 déploie l'environnement staging et lance \textbf{OWASP ZAP Baseline} (rapports HTML/JSON).
+L'infrastructure déclarative (\texttt{03\_IaC\_Deploy/}) regroupe un modèle \textbf{Terraform AWS} durci (VPC, sous-réseau privé, bucket S3 chiffré AES256, versionné et bloqué en accès public, groupe de sécurité sans SSH public) et une stack \textbf{Docker Compose} durcie (\texttt{read\_only: true}, \texttt{cap\_drop: ALL}, \texttt{no-new-privileges: true}, \texttt{tmpfs} isolé). Le job Phase 3 enchaîne \textbf{Hadolint}, \textbf{Trivy image}, \textbf{Syft} (SBOM \textbf{CycloneDX}) et la signature sans clé statique via \textbf{Sigstore Cosign v3 (OIDC)}. Le job Phase 4 déploie l'environnement staging et lance \textbf{OWASP ZAP Baseline} (rapports HTML/JSON). Pour les mises en production à grande échelle, ce déploiement s'articule naturellement avec des stratégies \textbf{blue/green} (bascule instantanée entre deux environnements), \textbf{canary} (exposition progressive à un sous-ensemble d'utilisateurs) et \textbf{rollback automatique} en cas de régression ou d'échec de sonde \texttt{/health}.
 
 \figproof{06_phase3_phase4_pipeline.png}{Graphe complet des 7 jobs CI/CD (Phases 1 à 4)}{fig:p34}
 \figproof{07_syft_cosign_proof.png}{Exécution détaillée Phase 3 : Hadolint, Trivy image, Syft SBOM et signature Cosign OIDC}{fig:cosign}
 \figproof{08_zap_dast_before.png}{Exécution détaillée Phase 4 : déploiement Docker Compose et scan DAST OWASP ZAP}{fig:zap}
 
 \section{Phase 5 -- Durcissement de la chaîne CI/CD}
-Afin de se prémunir contre les risques \textbf{OWASP Top 10 CI/CD}, les actions tierces ont été \textbf{épinglées par commit SHA de 40 caractères} (récupérés en direct via l'API GitHub). Un fichier \texttt{CODEOWNERS}, une configuration \textbf{Dependabot} hebdomadaire (\texttt{pip}, \texttt{docker}, \texttt{github-actions}), un document \texttt{SECURITY.md}, un Ruleset \texttt{protect-main} et un workflow \textbf{OpenSSF Scorecard v2.6.0} complètent la gouvernance.
+Afin de se prémunir contre les risques \textbf{OWASP Top 10 CI/CD}, les actions tierces ont été \textbf{épinglées par commit SHA de 40 caractères} (récupérés en direct via l'API GitHub). Un fichier \texttt{CODEOWNERS}, une configuration \textbf{Dependabot} hebdomadaire (\texttt{pip}, \texttt{docker}, \texttt{github-actions}), un document \texttt{SECURITY.md}, un Ruleset \texttt{protect-main} (avec option d'exiger les \textbf{commits signés GPG/SSH} en contexte d'équipe) et un workflow \textbf{OpenSSF Scorecard v2.6.0} complètent la gouvernance.
 
 \figproof{09_branch_protection.png}{Ruleset GitHub \texttt{protect-main} protégeant la branche principale}{fig:rules}
 \figproof{10_openssf_dependabot_live.png}{Audit OpenSSF Scorecard vert, SHA-pinning et 9 Pull Requests Dependabot en direct}{fig:ossf}
@@ -347,7 +367,7 @@ Lors du premier passage en mode \textit{enforced} (run \texttt{\#17}), le pipeli
 \figproof{13_quality_gate_blocked_demo.png}{Blocage réel du déploiement par le Quality Gate (\texttt{run \#17})}{fig:blocked}
 
 \section{Remédiation appliquée et résultats finaux}
-Après correction (\texttt{v2.0-after-devsecops}) -- requêtes SQL paramétrées, SHA-256, \texttt{SECRET\_KEY} dynamique, \texttt{tempfile.gettempdir()}, en-têtes HTTP stricts (\texttt{CSP}, \texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}), serveur \textbf{Gunicorn}, dépendances patchées (\texttt{Flask 3.1.3}, \texttt{Werkzeug 3.1.9}, \texttt{Jinja2 3.1.6}, \texttt{requests 2.34.2}, \texttt{urllib3 2.8.1}) et \texttt{Dockerfile} multi-stage Alpine non-root (\texttt{USER 10001:10001}) avec mise à jour de \texttt{wheel} ($\geq$ 0.46.2), \texttt{jaraco.context} ($\geq$ 6.1.0) et \texttt{setuptools} ($\geq$ 78.1.1) -- les \textbf{8 jobs passent au vert} en \textbf{2m 08s}.
+Après correction (\texttt{v2.0-after-devsecops}) -- requêtes SQL paramétrées, SHA-256, \texttt{SECRET\_KEY} dynamique, \texttt{tempfile.gettempdir()}, en-têtes HTTP stricts (\texttt{CSP}, \texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}), serveur \textbf{Gunicorn}, dépendances patchées (\texttt{Flask 3.1.3}, \texttt{Werkzeug 3.1.9}, \texttt{Jinja2 3.1.6}, \texttt{requests 2.34.2}, \texttt{urllib3 2.8.1}) et \texttt{Dockerfile} multi-stage Alpine non-root (\texttt{USER 10001:10001}) avec mise à niveau de \texttt{wheel}, \texttt{jaraco.context} et \texttt{setuptools} -- les \textbf{8 jobs passent au vert} en \textbf{2m 08s}.
 
 \begin{table}[H]
 \centering
@@ -379,6 +399,7 @@ Temps d'exécution pipeline (8 jobs) & -- & \textbf{2 min 08 s} & Optimal \\
 \begin{itemize}
   \item \textbf{Temps d'exécution maîtrisé :} grâce à la parallélisation des jobs Phases 2 et 3, la chaîne complète s'exécute en \textbf{2m 08s}, évitant tout contournement par les développeurs.
   \item \textbf{MTTR réduit :} lors de la remédiation en direct des alertes du run \texttt{\#17}, le temps moyen de détection-correction-validation a été d'environ \textbf{15 minutes}, contre plusieurs jours lors d'un audit manuel en fin de projet.
+  \item \textbf{Couverture fonctionnelle et taux de faux positifs :} les \textbf{4/4 tests unitaires \texttt{pytest}} couvrent les routes critiques (\texttt{/health}, \texttt{/}, \texttt{/api/notes}, \texttt{/api/search}). Les seules alertes écartées par \texttt{.gitleaks.toml} concernent les archives de rapports JSON de la baseline (\texttt{04\_Security\_Reports/}), confirmant un très faible taux de faux positifs opérationnels.
   \item \textbf{Risque résiduel documenté :} les 6 alertes résiduelles (5 MEDIUM, 1 LOW : \texttt{CVE-2025-8869}, \texttt{CVE-2026-13346}, \texttt{CVE-2026-3219}, \texttt{CVE-2026-6357}, \texttt{CVE-2026-8643}, \texttt{CVE-2026-1703}) concernent exclusivement l'utilitaire \texttt{pip 24.0} embarqué dans l'image de base Python Alpine. Une mise à niveau vers \texttt{pip} $\geq$ 26.2.0 (ou la suppression complète de \texttt{pip} en fin de stage runtime) permettra d'atteindre zéro CVE résiduelle lors d'une prochaine itération.
 \end{itemize}
 

@@ -6,7 +6,7 @@
 
 > **Projet individuel (100 % solo) — 5ème année Ingénierie Informatique et Réseaux (IIR), Spécialité Cybersécurité et Infrastructures Réseaux (CIR)**  
 > - **Étudiant :** Hosni Lahouifi  
-> - **Encadrant :** M. Jaadouni  
+> - **Encadrant :** M. Hatim Jaadouni  
 > - **Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI) – Rabat  
 > - **Année universitaire :** 2026–2027
 

@@ -1,6 +1,6 @@
 # Fiche de Soutenance & Démo Live (5 min) — M. Jaadouni
 
-**Étudiant :** Hosni Lahouifi (5ème année IIR — CIR) • **EMSI Rabat** • **Module : Sécurité en Cloud** (2026–2027)
+**Étudiant :** Hosni Lahouifi (5ème année IIR — CIR) • **EMSI Rabat** • **Module : Sécurité en Cloud** (2026–2027) • **Encadrant :** M. Hatim Jaadouni
 
 ---
 
