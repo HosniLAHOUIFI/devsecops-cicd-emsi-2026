@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encodage & Langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page ---
+\usepackage[top=1.9cm,bottom=2.0cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Guide Complet \& Soutenance -- DevSecOps}}
+\fancyhead[R]{\small\textit{Hosni Lahouifi -- EMSI Rabat}}
+\fancyfoot[L]{\small Module Sécurité en Cloud (M. Hatim Jaadouni)}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Graphismes, Tableaux, Code & Couleurs ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{emsiblue}{RGB}{2,132,199}
+\definecolor{emsidark}{RGB}{15,23,42}
+\definecolor{okgreen}{RGB}{22,101,52}
+\definecolor{softgreen}{RGB}{236,253,245}
+\definecolor{softblue}{RGB}{239,246,255}
+\definecolor{softamber}{RGB}{255,251,235}
+\definecolor{amberborder}{RGB}{217,119,6}
+\definecolor{kobad}{RGB}{185,28,28}
+\definecolor{softred}{RGB}{254,242,242}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{emsiblue!45},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ù}{{\`u}}1 {ç}{{\c{c}}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {É}{{\'E}}1 {À}{{\`A}}1
+}
+\usepackage[colorlinks=true,linkcolor=emsiblue,urlcolor=emsiblue]{hyperref}
+
+% --- Encadres personnalises (100% natifs, zero package externe requis) ---
+\newcommand{\infobox}[2]{%
+  \par\medskip\noindent
+  \fcolorbox{emsiblue}{softblue}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      {\small\textbf{\color{emsiblue}#1}}\par\smallskip
+      {\small #2}
+    \end{minipage}%
+  }\par\medskip
+}
+
+\newcommand{\scriptbox}[2]{%
+  \par\medskip\noindent
+  \fcolorbox{okgreen}{softgreen}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      {\small\textbf{\color{okgreen}#1}}\par\smallskip
+      {\small\itshape #2}
+    \end{minipage}%
+  }\par\medskip
+}
+
+\newcommand{\warnbox}[2]{%
+  \par\medskip\noindent
+  \fcolorbox{amberborder}{softamber}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      {\small\textbf{\color{amberborder}#1}}\par\smallskip
+      {\small #2}
+    \end{minipage}%
+  }\par\medskip
+}
+
+\newcommand{\badbox}[2]{%
+  \par\medskip\noindent
+  \fcolorbox{kobad}{softred}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      {\small\textbf{\color{kobad}#1}}\par\smallskip
+      {\small #2}
+    \end{minipage}%
+  }\par\medskip
+}
+
+\newcommand{\sectionbanner}[2]{%
+  \clearpage
+  \noindent\fcolorbox{emsidark}{emsidark}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      \vspace{4pt}
+      {\large\bfseries\color{white}\ #1}\\[2pt]
+      {\small\color{emsiblue!35}\ #2}
+      \vspace{4pt}
+    \end{minipage}%
+  }\par\vspace{10pt}
+}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE
+% =====================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{0.8cm}
+  {\large\bfseries\color{okgreen} ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR (EMSI) -- RABAT}\par
+  {\small\color{gray} 5\up{ème} année IIR -- Spécialité Cybersécurité et Infrastructures Réseaux (CIR)}\par
+  \vspace{0.4cm}
+  {\color{emsiblue}\rule{\textwidth}{2pt}}\par
+
+  \vspace{2.2cm}
+  {\large\textsc{\color{gray} Kit complet de maîtrise \& préparation soutenance}}\par
+  \vspace{0.5cm}
+  {\Huge\bfseries\color{emsidark} Comprendre, Lancer \& Défendre\\le Projet DevSecOps\par}
+  \vspace{0.6cm}
+  {\Large\color{emsiblue}\textit{Chaîne CI/CD sécurisée -- Application CloudNotes}}\par
+
+  \vspace{1.8cm}
+  \fcolorbox{emsiblue}{softblue}{%
+    \begin{minipage}{0.86\textwidth}
+      \vspace{6pt}
+      \centering\small
+      \textbf{Contenu de ce guide tout-en-un :}\\[6pt]
+      \begin{tabular}{rl}
+        \textbf{Partie 1 :} & Comprendre le projet de A à Z (sans jargon inutile) \\
+        \textbf{Partie 2 :} & Comment nous l'avons construit (les 12 commits \& vrais bugs) \\
+        \textbf{Partie 3 :} & Baby steps pour lancer tout le projet depuis zéro \\
+        \textbf{Partie 4 :} & Script \textbf{mot pour mot} à apprendre par c\oe ur (5 min) \\
+        \textbf{Partie 5 :} & \textbf{QCM d'entraînement (20 questions)} + corrigé détaillé \\
+        \textbf{Partie 6 :} & Aide-mémoire express (chiffres clés \& questions orales) \\
+      \end{tabular}
+      \vspace{6pt}
+    \end{minipage}%
+  }
+
+  \vspace{2.2cm}
+  \begin{tabular}{p{7cm}p{7cm}}
+    \textbf{\color{emsiblue}Étudiant :} Hosni \textsc{Lahouifi} & \textbf{\color{emsiblue}Encadrant :} M. Hatim \textsc{Jaadouni} \\
+    \textbf{\color{emsiblue}Module :} Sécurité en Cloud & \textbf{\color{emsiblue}Type :} Projet Individuel (100\,\% solo) \\
+    \textbf{\color{emsiblue}Année :} 2026--2027 & \textbf{\color{emsiblue}Résultat :} 8/8 jobs verts (\texttt{2m 08s}) \\
+  \end{tabular}
+
+  \vfill
+  {\small\textbf{Dépôt GitHub :} \url{https://github.com/HosniLAHOUIFI/devsecops-cicd-emsi-2026}}\\
+  \vspace{0.3cm}
+  {\color{emsiblue}\rule{\textwidth}{1.5pt}}
+\end{titlepage}
+
+% Sommaire compact
+\tableofcontents
+\vspace{0.8cm}
+\infobox{Comment utiliser ce PDF ce soir / ce matin ?}{%
+1. Lis la \textbf{Partie 1} (5 min) pour tout visualiser clairement dans ta tête.\\
+2. Parcours la \textbf{Partie 2} (3 min) pour pouvoir raconter l'histoire réelle du projet.\\
+3. Garde la \textbf{Partie 3} ouverte pendant ta démo (toutes les commandes sont prêtes à copier-coller).\\
+4. Répète le \textbf{script de la Partie 4} à voix haute 2 ou 3 fois avec un chrono de 5 minutes.\\
+5. Fais le \textbf{QCM de la Partie 5} SANS regarder le corrigé, puis vérifie tes réponses.\\
+6. Relis la \textbf{Partie 6 (1 page)} juste avant d'entrer en salle.}
+
+% =====================================================================
+% PARTIE 1 : COMPRENDRE LE PROJET DE A A Z
+% =====================================================================
+\sectionbanner{PARTIE 1 -- Comprendre le projet de A à Z}{Langage simple, architecture visuelle, rôle de chaque outil et vrais chiffres}
+
+\subsection{Le projet expliqué en 3 phrases simples}
+\begin{enumerate}
+  \item Nous avons créé une petite application web réaliste appelée \textbf{CloudNotes} (interface Web + API REST Flask + base SQLite) dans une version volontairement vulnérable (\texttt{v1.0}) puis dans une version durcie (\texttt{v2.0}).
+  \item Nous avons construit sur \textbf{GitHub Actions} une \textbf{usine de contrôle automatique à 8 tâches (jobs)} qui s'exécute à chaque \texttt{git push} : elle teste l'application, chasse les secrets, analyse le code, scanne les librairies et le conteneur, génère un inventaire logiciel (SBOM), le signe sans clé privée, vérifie l'infrastructure (IaC) et attaque l'application en direct (DAST).
+  \item À la fin, un \textbf{Quality Gate} décide automatiquement : \textbf{si un seul contrôle échoue, la livraison est bloquée} (prouvé en réel sur le commit \texttt{\#17}) ; si tout est propre, le pipeline passe au vert (\texttt{8/8} en \textbf{2 min 08 s}).
+\end{enumerate}
+
+\infobox{L'analogie parfaite pour M. Jaadouni}{%
+Imagine une \textbf{chaîne de contrôle à l'aéroport} : \texttt{Gitleaks} vérifie qu'on ne transporte pas de mot de passe interdit dans les bagages ; \texttt{Bandit/Semgrep} inspectent le plan du produit ; \texttt{Trivy} contrôle les pièces importées ; \texttt{Syft} imprime le manifeste exact de tout ce qui embarque ; \texttt{Cosign} appose un sceau cryptographique infalsifiable ; \texttt{OWASP ZAP} teste l'alarme en conditions réelles ; et le \textbf{Quality Gate} est la porte qui refuse d'ouvrir si un seul feu est rouge !}
+
+\subsection{Schéma visuel des 8 jobs du pipeline}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.5cm,
+  pbox/.style={rectangle,rounded corners,draw=emsiblue,fill=softblue,text width=3.1cm,align=center,minimum height=0.95cm,font=\scriptsize\bfseries},
+  dbox/.style={rectangle,rounded corners,draw=amberborder,fill=softamber,text width=3.1cm,align=center,minimum height=0.95cm,font=\scriptsize\bfseries},
+  gbox/.style={rectangle,rounded corners,draw=okgreen,fill=softgreen,text width=2.9cm,align=center,minimum height=1.25cm,font=\scriptsize\bfseries},
+  arr/.style={-{Latex[length=2mm]},thick,draw=emsidark}
+]
+  \node[pbox] (j1) {Job 1 -- Phase 1\\Lint, Pytest \& Build Docker (22s)};
+  \node[pbox,below=0.25cm of j1] (j2) {Job 2 -- Phase 2\\Gitleaks Secrets (6s)};
+  \node[pbox,below=0.25cm of j2] (j3) {Job 3 -- Phase 2\\Bandit + Semgrep SAST (33s)};
+  \node[pbox,below=0.25cm of j3] (j4) {Job 4 -- Phase 2\\Trivy FS SCA/Licences (21s)};
+  \node[pbox,below=0.25cm of j4] (j5) {Job 5 -- Phase 3\\Hadolint, Trivy Img, Syft, Cosign (50s)};
+  \node[pbox,below=0.25cm of j5] (j6) {Job 6 -- Phase 3\\Checkov IaC (30s)};
+
+  \node[dbox,right=1.4cm of j1] (j7) {Job 7 -- Phase 4\\Deploy Staging Compose\\+ OWASP ZAP DAST (1m 19s)};
+  \node[gbox,right=1.4cm of j4] (j8) {Job 8 -- Phase 6\\QUALITY GATE\\(Enforced -- 2s)\\[2pt]\color{okgreen}PASS = Prêt Prod\\\color{kobad}FAIL = Bloqué};
+
+  \draw[arr] (j1) -- (j7);
+  \draw[arr] (j7.east) -| ([xshift=-0.45cm]j8.north) -- (j8.north);
+  \draw[arr] (j2.east) -| ([xshift=-0.65cm]j8.west) -- (j8.west);
+  \draw[arr] (j3.east) -| ([xshift=-0.65cm]j8.west) -- (j8.west);
+  \draw[arr] (j4.east) -- (j8.west);
+  \draw[arr] (j5.east) -| ([xshift=-0.65cm]j8.west) -- (j8.west);
+  \draw[arr] (j6.east) -| ([xshift=-0.65cm]j8.west) -- (j8.west);
+\end{tikzpicture}
+\caption{Orchestration réelle du pipeline final (\texttt{commit c07397e}, durée totale \textbf{2m 08s}, \textbf{6 artifacts})}
+\end{figure}
+
+\subsection{À quoi sert chaque dossier de ton dépôt ?}
+\noindent\begin{tabular}{@{}p{4.3cm}p{12.4cm}@{}}
+\toprule
+\textbf{Dossier / Fichier} & \textbf{Rôle concret} \\
+\midrule
+\texttt{.github/workflows/} & C\oe ur du projet : \texttt{devsecops-pipeline.yml} (les 8 jobs) et \texttt{scorecard.yml} (audit OpenSSF). \\
+\texttt{.github/CODEOWNERS} & Désigne \texttt{@HosniLAHOUIFI} comme valideur obligatoire des fichiers critiques. \\
+\texttt{.github/dependabot.yml} & Ouvre automatiquement chaque semaine des PR de mise à jour (\texttt{pip}, \texttt{docker}, \texttt{actions}). \\
+\texttt{01\_App\_Demo/} & L'app \textbf{CloudNotes} (\texttt{app.py}, \texttt{static/}, \texttt{test\_app.py}, \texttt{requirements.txt}, \texttt{Dockerfile}). \\
+\texttt{02\_Pipeline\_CICD/} & Configs locales Shift Left (\texttt{.gitleaks.toml}, \texttt{.pre-commit-config.yaml}, guide développeur). \\
+\texttt{03\_IaC\_Deploy/} & Infrastructure en code : \texttt{main.tf} (Terraform AWS durci) + \texttt{docker-compose.yml} staging. \\
+\texttt{04\_Security\_Reports/} & Preuves JSON réelles (\texttt{before\_*.json}, \texttt{after\_*.json}) + \texttt{dashboard\_devsecops.html}. \\
+\texttt{05\_Captures\_Rapport/} & Tes \textbf{15 captures} numérotées de \texttt{00\_env\_setup.png} à \texttt{14\_dashboard\_before\_after.png}. \\
+\texttt{06\_Rapport\_LaTeX/} & Ton rapport officiel \texttt{main.tex} / \texttt{main.pdf} (29 pages) + fiches de soutenance. \\
+\texttt{SECURITY.md} & Ta politique de sécurité (seuils, SLA, gestion des faux positifs \& exceptions 30 jours). \\
+\bottomrule
+\end{tabular}
+
+\subsection{Dictionnaire express des outils (1 ligne par outil)}
+\noindent\begin{tabular}{@{}p{3.4cm}p{2.3cm}p{10.9cm}@{}}
+\toprule
+\textbf{Outil} & \textbf{Famille} & \textbf{Ce qu'il fait exactement dans notre projet} \\
+\midrule
+\textbf{Flake8} & Lint & Vérifie la propreté du code Python (style PEP 8, longueur de ligne, saut de ligne final). \\
+\textbf{Pytest} & Tests & Exécute 4 tests automatiques sur \texttt{/health}, \texttt{/}, ajout/lecture DB et recherche. \\
+\textbf{Gitleaks v8.21.2} & Secrets & Scanne \textbf{tout l'historique Git} (\texttt{fetch-depth: 0}) pour détecter clés/mots de passe exposés. \\
+\textbf{Bandit 1.8.0} & SAST & Cherche des failles dans notre code Python (SQLi, MD5, \texttt{debug=True}, \texttt{/tmp}, clé en dur). \\
+\textbf{Semgrep 1.95.0} & SAST & Scanne le code avec les règles OWASP/Flask/Python et envoie un rapport \textbf{SARIF} à GitHub. \\
+\textbf{Trivy v0.77.0} & SCA / Image & Binaire officiel qui détecte les CVE des librairies (\texttt{fs}) + licences + OS du conteneur (\texttt{image}). \\
+\textbf{Hadolint} & Dockerfile & Vérifie les bonnes pratiques du \texttt{Dockerfile} (\texttt{--no-cache-dir}, UID numérique, JSON \texttt{CMD}). \\
+\textbf{Syft} & SBOM & Génère la liste exhaustive des paquets de l'image au format \textbf{CycloneDX JSON}. \\
+\textbf{Cosign v3 (OIDC)} & Signature & Signe le SBOM sans clé statique (certificat éphémère \textbf{Fulcio} + preuve \textbf{Rekor}). \\
+\textbf{Checkov} & IaC & Audite \texttt{main.tf} (Terraform), \texttt{Dockerfile} et les workflows GitHub Actions. \\
+\textbf{OWASP ZAP} & DAST & Attaque l'application lancée en staging (en-têtes CSP, XSS, cookies, config HTTP). \\
+\textbf{OpenSSF Scorecard} & Gouvernance & Note automatiquement la sécurité de notre propre dépôt GitHub. \\
+\textbf{Dependabot} & Maintenance & Ouvre automatiquement des Pull Requests pour mettre à jour les dépendances obsolètes. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Les vrais chiffres à connaître par c\oe ur}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Indicateur mesuré} & \textbf{Avant (\texttt{v1.0})} & \textbf{Après (\texttt{v2.0})} & \textbf{Gain réel} \\
+\midrule
+Total des alertes sécurité & \textbf{284} & \textbf{6} & \textbf{-97,9\,\%} \\
+Bandit (SAST Python) & 6 (2H, 3M, 1L) & \textbf{0} & \textbf{-100\,\%} \\
+Hadolint (Dockerfile) & 1 (\texttt{DL3042}) & \textbf{0} & \textbf{-100\,\%} \\
+Trivy FS (dépendances Python) & 28 (8H, 19M, 1L) & \textbf{0} & \textbf{-100\,\%} \\
+Trivy Image (OS + paquets) & 249 (61H, 98M, 71L, 19U) & \textbf{6} (0C, 0H, 5M, 1L) & \textbf{-97,6\,\%} \\
+CVE Critiques / Hautes (cumul) & \textbf{69} & \textbf{0} & \textbf{-100\,\%} \\
+Taille de l'image Docker & 209,4 MB & \textbf{119,6 MB} & \textbf{-42,9\,\%} \\
+Durée du pipeline (8 jobs) & -- & \textbf{2 min 08 s} & Parallélisé \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\warnbox{Détail qui prouve que tu maîtrises ton sujet (les 6 alertes résiduelles)}{%
+Les 6 dernières alertes \texttt{MEDIUM/LOW} de Trivy Image viennent \textbf{exclusivement de \texttt{pip 24.0}} présent dans l'image de base Python Alpine (\texttt{CVE-2025-8869}, \texttt{CVE-2026-13346}, \texttt{CVE-2026-3219}, \texttt{CVE-2026-6357}, \texttt{CVE-2026-8643}, \texttt{CVE-2026-1703}). Elles n'affectent pas l'application en exécution et pourront être éliminées en supprimant \texttt{pip} en fin de build ou en passant à \texttt{pip >= 26.2.0}.}
+
+% =====================================================================
+% PARTIE 2 : COMMENT NOUS L'AVONS CONSTRUIT
+% =====================================================================
+\sectionbanner{PARTIE 2 -- Comment nous l'avons construit}{Histoire réelle du projet, des 12 commits et des problèmes résolus comme un pro}
+
+Si M. Hatim Jaadouni te demande \textit{« Racontez-moi comment vous avez avancé et quelles difficultés vous avez rencontrées »}, tu as une histoire \textbf{100\,\% vraie et hyper crédible} :
+
+\begin{tabular}{@{}p{1.6cm}p{3.0cm}p{11.7cm}@{}}
+\toprule
+\textbf{Commit} & \textbf{Phase} & \textbf{Ce qu'on a construit + Difficulté réelle résolue} \\
+\midrule
+\texttt{b89bd83} & Phase 0 (Hygiène) & Création de l'arborescence propre, \texttt{.gitattributes} (fins de ligne \texttt{LF}), \texttt{.gitignore} (anti-fuite \texttt{.env}/\texttt{.key}), email Git \texttt{noreply}. \textit{Bugs réglés :} lancement de Docker Desktop + purge cache Windows Credential Manager pour OAuth GitHub. \\
+\texttt{98ce160} & Phase 1 (1\up{er} essai) & Création de \textbf{CloudNotes v1.0} (vulnérable : SQLi, MD5, \texttt{debug=True}, deps anciennes) + premier workflow CI. \textit{Échec instructif (17s) :} absence de saut de ligne final POSIX (\texttt{W292}) sous PowerShell 5.1 + \texttt{pytest} sans \texttt{python -m}. \\
+\texttt{e452bac} & Phase 1 (Vert) & Fix helper \texttt{Write-Utf8Lf} (UTF-8 sans BOM + \texttt{LF} + \texttt{\textbackslash n} final) et \texttt{python -m pytest -v}. \textbf{CI verte en 29 s !} \\
+\texttt{561ddb7} & Phase 2 (1\up{er} essai) & Ajout de Gitleaks, Bandit, Semgrep (SARIF) et Trivy FS. \textit{Découverte majeure :} \texttt{aquasecurity/trivy-action@0.28.0} introuvable suite à l'\textbf{incident supply chain réel de mars 2026} (tags mutables piratés puis supprimés) ! \\
+\texttt{5eb8636} & Phase 2 (Vert) & Remplacement du wrapper tiers par le \textbf{binaire officiel \texttt{trivy v0.77.0}}. \textbf{4/4 jobs verts en 58 s} + 6 alertes remontées dans GitHub Security (SARIF) ! \\
+\texttt{5474ce8} & Phase 3 (1\up{er} essai) & Création Terraform AWS + Docker Compose durci + Hadolint + Trivy Image + Syft SBOM + \textbf{Cosign v3 keyless OIDC} (vert du 1\up{er} coup en 39s !) + Checkov. \textit{Bug mineur :} flag \texttt{docker\_compose} non reconnu par Checkov (\texttt{exit code 2}). \\
+\texttt{60b4b0a} & Phases 3 \& 4 & Correction Checkov (\texttt{terraform}, \texttt{dockerfile}, \texttt{github\_actions}) + validation \texttt{docker compose config -q} + ajout du job \textbf{Phase 4 (déploiement staging + OWASP ZAP DAST)}. \textbf{7/7 jobs verts !} \\
+\texttt{455ce35} & Phase 5 (Durcissement) & Épinglage des actions par \textbf{commit SHA de 40 caractères} (récupérés via API GitHub), \texttt{CODEOWNERS}, \texttt{dependabot.yml} (9 PR ouvertes en direct !), \texttt{SECURITY.md}, Ruleset \texttt{protect-main} et \textbf{OpenSSF Scorecard v2.6.0} vert ! \\
+\texttt{9534cd8} & Phase 6 (Blocage \#17) & Passage en mode \textbf{Quality Gate Enforced} + tag \texttt{v1.0-before-devsecops}. \textbf{Le pipeline a réellement BLOQUÉ} sur : \texttt{CVE-2026-23949} (\texttt{jaraco.context}), \texttt{CVE-2026-24049} (\texttt{wheel}), Bandit \texttt{B108} (\texttt{/tmp}), Hadolint (\texttt{DL3066}, \texttt{DL3025}) et faux positifs Gitleaks dans \texttt{04\_Security\_Reports/}. \\
+\texttt{c07397e} & Phase 6 (Vert final) & Fix chirurgicaux : \texttt{tempfile.gettempdir()}, \texttt{USER 10001:10001}, \texttt{HEALTHCHECK} JSON, upgrade \texttt{wheel/jaraco.context/setuptools}, allowlist \texttt{04\_Security\_Reports/}. Génération du \textbf{Dashboard HTML}. \textbf{8/8 jobs VERTS en 2m 08s !} \\
+\texttt{10cd2e0} / \texttt{59f2833} & Phase 7 (Docs) & \texttt{README.md}, \texttt{GUIDE\_DEVELOPPEUR.md}, \texttt{SOUTENANCE\_JAADOUNI.md}, rapport LaTeX complet \textbf{\texttt{main.pdf} (29 pages)} compilé localement avec MiKTeX ! \\
+\bottomrule
+\end{tabular}
+
+\infobox{Pourquoi cette chronologie est une arme secrète à l'oral}{%
+La plupart des étudiants montrent seulement un résultat final figé. Toi, tu peux prouver : (1) la progression \textit{audit $\rightarrow$ enforced}, (2) la gestion d'un \textbf{vrai incident supply chain 2026}, (3) un \textbf{vrai blocage du Quality Gate (\texttt{\#17})} suivi de sa remédiation (\texttt{c07397e}) en \textbf{15 minutes de MTTR} !}
+
+% =====================================================================
+% PARTIE 3 : BABY STEPS POUR LANCER LE PROJET DEPUIS ZERO
+% =====================================================================
+\sectionbanner{PARTIE 3 -- Baby Steps : lancer tout le projet depuis zéro}{Commandes PowerShell exactes, prêtes à copier-coller devant M. Jaadouni}
+
+\subsection{Étape 0 -- Vérifier que la machine est prête}
+Ouvre \textbf{Docker Desktop} (attends le voyant vert \textit{Engine running}), puis dans \textbf{Windows PowerShell} :
+\begin{lstlisting}[language=bash]
+git --version
+docker info --format "Docker Engine OK: v{{.ServerVersion}}"
+Set-Location "$HOME\DevSecOps-EMSI-2026"
+git status
+\end{lstlisting}
+\textit{Si tu pars d'un tout autre PC vide :} clone d'abord le dépôt :
+\begin{lstlisting}[language=bash]
+git clone https://github.com/HosniLAHOUIFI/devsecops-cicd-emsi-2026.git "$HOME\DevSecOps-EMSI-2026"
+Set-Location "$HOME\DevSecOps-EMSI-2026"
+\end{lstlisting}
+
+\subsection{Étape 1 -- Lancer l'application durcie CloudNotes v2.0 (Docker Compose)}
+\begin{lstlisting}[language=bash]
+docker compose -f 03_IaC_Deploy/docker-compose.yml up -d --build
+Start-Sleep -Seconds 3
+Invoke-RestMethod http://127.0.0.1:5000/health | ConvertTo-Json
+Start-Process http://127.0.0.1:5000
+\end{lstlisting}
+\textbf{Ce que tu dois voir :} \texttt{status: "ok"}, \texttt{version: "2.0.0-hardened"} et l'interface web sombre avec le badge vert \textbf{« Version durcie v2.0 -- DevSecOps Enforced »}.
+
+\subsection{Étape 2 -- Prouver en direct le durcissement HTTP \& conteneur}
+\begin{lstlisting}[language=bash]
+# Verifier les en-tetes de securite (CSP, X-Frame-Options, nosniff...)
+curl.exe -I http://127.0.0.1:5000/
+
+# Verifier que le conteneur tourne bien en non-root (UID 10001)
+docker exec cloudnotes-staging id
+\end{lstlisting}
+\textbf{Ce que tu dois voir :} \texttt{Content-Security-Policy: default-src 'self'...}, \texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}, et \texttt{uid=10001(appuser) gid=10001(appgroup)}.
+
+\subsection{Étape 3 -- Relancer le lint (\texttt{flake8}) et les tests (\texttt{pytest}) en local}
+\begin{lstlisting}[language=bash]
+docker run --rm -v "${PWD}/01_App_Demo:/app" -w /app python:3.11-slim bash -c `
+  "pip install -q -r requirements.txt -r requirements-dev.txt && flake8 . && python -m pytest -v"
+\end{lstlisting}
+\textbf{Ce que tu dois voir :} \texttt{4 passed} sans aucune erreur \texttt{flake8}.
+
+\subsection{Étape 4 -- Comparer les versions AVANT vs APRÈS dans Git}
+\begin{lstlisting}[language=bash]
+git diff --stat v1.0-before-devsecops..v2.0-after-devsecops
+Start-Process .\04_Security_Reports\dashboard_devsecops.html
+Start-Process .\06_Rapport_LaTeX\main.pdf
+\end{lstlisting}
+
+\subsection{Étape 5 -- Relancer le pipeline en direct sur GitHub Actions}
+\begin{enumerate}
+  \item Ouvre \url{https://github.com/HosniLAHOUIFI/devsecops-cicd-emsi-2026/actions}.
+  \item Clique sur \textbf{DevSecOps CI/CD Pipeline} à gauche.
+  \item Clique sur le bouton \textbf{Run workflow} $\rightarrow$ \textbf{Run workflow} (branche \texttt{main}).
+  \item Les 8 jobs démarrent et se terminent au vert en \textbf{$\sim$2 minutes}.
+\end{enumerate}
+
+\subsection{Étape 6 -- Arrêter proprement le conteneur après la démo}
+\begin{lstlisting}[language=bash]
+docker compose -f 03_IaC_Deploy/docker-compose.yml down
+\end{lstlisting}
+
+\warnbox{Plan de secours si le Wi-Fi coupe pendant la soutenance !}{%
+Tu as \textbf{tout en local} : (1) \texttt{04\_Security\_Reports\textbackslash dashboard\_devsecops.html} (fonctionne 100\,\% hors ligne), (2) \texttt{06\_Rapport\_LaTeX\textbackslash main.pdf} (contient les 15 captures haute qualité), (3) \texttt{05\_Captures\_Rapport\textbackslash} (tous les PNG originaux), et (4) l'application \textbf{CloudNotes} qui tourne déjà dans Docker sans Internet !}
+
+% =====================================================================
+% PARTIE 4 : SCRIPT MOT POUR MOT (5 MINUTES CHRONO)
+% =====================================================================
+\sectionbanner{PARTIE 4 -- Script mot pour mot à apprendre par c\oe ur}{Présentation + Simulation live calibrée sur 5 minutes devant M. Hatim Jaadouni}
+
+\subsection{Préparation 2 minutes avant d'entrer (6 onglets prêts)}
+1. \texttt{dashboard\_devsecops.html} (onglet 1) \quad 2. GitHub Dépôt principal (onglet 2) \quad 3. GitHub Actions $\rightarrow$ Run vert \textbf{\texttt{c07397e}} (onglet 3) \quad 4. GitHub Actions $\rightarrow$ Run rouge \textbf{\texttt{\#17}} (onglet 4) \quad 5. GitHub \textbf{Security $\rightarrow$ Code scanning} \& \textbf{Settings $\rightarrow$ Rules} (onglet 5) \quad 6. PowerShell ouvert dans \texttt{DevSecOps-EMSI-2026} avec Docker lancé.
+
+\scriptbox{0:00 -- 0:45 | Introduction \& Problématique \quad [Écran : Page de garde PDF / Dépôt GitHub]}{%
+« Bonjour Monsieur Jaadouni. Aujourd'hui je vais vous présenter mon projet individuel du module Sécurité en Cloud : la mise en place d'une chaîne CI/CD sécurisée selon l'approche DevSecOps. \\
+La problématique est simple : quand la sécurité arrive seulement en fin de projet, les failles coûtent cher et arrivent en production. Et aujourd'hui, la chaîne CI/CD est elle-même une cible. Mon objectif était donc de concevoir une chaîne qui détecte tôt, bloque automatiquement les livraisons non conformes et se protège elle-même, sans ralentir les développeurs. \\
+Pour tester tout cela en conditions réelles, j'ai développé CloudNotes, une application Web + API REST Flask + base SQLite, avec deux versions : une baseline vulnérable \texttt{v1.0} et une version durcie \texttt{v2.0}. »}
+
+\scriptbox{0:45 -- 1:30 | Résultats clés en un coup d'\oe il \quad [ACTION : Passer sur dashboard\_devsecops.html]}{%
+« Voici directement le résultat mesuré entre \texttt{v1.0} et \texttt{v2.0} sur des scans réels JSON. \\
+Au départ, j'avais \textbf{284 alertes} de sécurité : 6 dans Bandit, 1 dans Hadolint, 28 dans les dépendances Python et 249 dans l'image Docker, dont \textbf{69 critiques ou hautes}. \\
+Après durcissement, je descends à \textbf{6 alertes} seulement — soit \textbf{97,9\,\% de réduction} — avec \textbf{zéro faille critique ou haute}, \textbf{zéro Bandit}, \textbf{zéro Hadolint} et \textbf{zéro Trivy FS}. Et la taille du conteneur chute de \textbf{209,4 à 119,6 mégaoctets}, soit \textbf{-42,9\,\%}. Les 6 alertes résiduelles concernent uniquement \texttt{pip 24.0} dans l'image de base Alpine, documentées comme risque résiduel. »}
+
+\scriptbox{1:30 -- 2:45 | Architecture \& Exécution des 8 jobs \quad [ACTION : Onglet Actions $\rightarrow$ Run vert c07397e]}{%
+« Regardons le pipeline réel sur GitHub Actions. Tous les \textbf{8 jobs} passent au vert en seulement \textbf{2 minutes 08 secondes} grâce à la parallélisation. \\
+En \textbf{Phase 1}, je lance \texttt{flake8}, les 4 tests \texttt{pytest}, le build Docker et un smoke test HTTP \texttt{/health}. \\
+En \textbf{Phase 2}, en parallèle : \textbf{Gitleaks} scanne tout l'historique Git ; \textbf{Bandit} et \textbf{Semgrep} font le SAST et envoient du SARIF ; et \textbf{Trivy FS} vérifie les dépendances et les licences. \\
+En \textbf{Phase 3}, \textbf{Hadolint} audite le Dockerfile, \textbf{Trivy Image} scanne le conteneur, \textbf{Syft} produit le \textbf{SBOM CycloneDX}, et \textbf{Cosign v3} signe ce SBOM en \textbf{mode keyless OIDC} avec certificat éphémère Fulcio et preuve Rekor — aucune clé privée statique ! En parallèle, \textbf{Checkov} audite Terraform, le Dockerfile et les workflows. \\
+En \textbf{Phase 4}, le pipeline déploie réellement la stack Docker Compose durcie et lance \textbf{OWASP ZAP Baseline} en DAST. Enfin, le \textbf{Quality Gate} valide l'ensemble. »}
+
+\scriptbox{2:45 -- 3:35 | Preuve du blocage automatique \quad [ACTION : Onglet Actions $\rightarrow$ Run rouge \#17]}{%
+« Et voici la preuve concrète que mon Quality Gate bloque réellement : sur le run \textbf{\#17}, dès que je suis passé en mode \textit{enforced}, le pipeline a stoppé la livraison à cause de deux vraies vulnérabilités 2026 (\texttt{CVE-2026-23949} et \texttt{CVE-2026-24049}), d'une alerte Bandit \texttt{B108} sur \texttt{/tmp}, de deux règles Hadolint et de rapports JSON détectés par Gitleaks. Après correction ciblée en environ 15 minutes, tout est repassé au vert sur le commit \texttt{c07397e}. »}
+
+\scriptbox{3:35 -- 4:25 | Durcissement de la chaîne elle-même \quad [ACTION : Onglet Security, Pull Requests Dependabot \& Ruleset]}{%
+« Pour sécuriser la chaîne elle-même face à l'OWASP Top 10 CI/CD, j'ai épinglé toutes mes GitHub Actions par \textbf{commit SHA de 40 caractères} et téléchargé directement les binaires officiels de Gitleaks et Trivy — notamment suite à l'\textbf{incident supply chain réel de mars 2026} sur \texttt{trivy-action@0.28.0}. \\
+Toutes les alertes sont centralisées en SARIF dans l'onglet \textbf{Security}. \textbf{Dependabot} ouvre des Pull Requests hebdomadaires automatiquement, \textbf{OpenSSF Scorecard} audite mon dépôt en continu, \textbf{CODEOWNERS} impose ma revue sur les fichiers critiques et le Ruleset \textbf{\texttt{protect-main}} protège la branche principale. »}
+
+\scriptbox{4:25 -- 5:00 | Démo rapide de l'app durcie \& Conclusion \quad [ACTION : PowerShell $\rightarrow$ curl -I \& docker exec id]}{%
+« Pour finir en direct, voici l'application durcie qui tourne sous Gunicorn en \textbf{utilisateur non-root \texttt{10001:10001}}, système de fichiers en lecture seule, \texttt{cap\_drop: ALL} et en-têtes stricts \texttt{CSP}, \texttt{X-Frame-Options: DENY} et \texttt{nosniff}. \\
+En conclusion, ce projet démontre qu'on peut obtenir une chaîne DevSecOps complète, rapide et auditable en 2 minutes, qui se protège elle-même. En perspective, on peut l'étendre vers Kubernetes avec Argo CD, OPA Gatekeeper et HashiCorp Vault. Je vous remercie pour votre attention, je suis prêt pour vos questions. »}
+
+\infobox{5 réflexes d'or le jour J}{%
+1. Parle \textbf{lentement et posément} (respire après chaque chiffre clé). \quad
+2. \textbf{Ne lis pas} les logs ligne par ligne : pointe juste le titre du job vert/rouge. \quad
+3. Cite spontanément l'\textbf{incident \texttt{trivy-action} de mars 2026} (ça prouve ta veille cybersécurité !). \quad
+4. Sois \textbf{100\,\% honnête} sur les limites (les 6 alertes \texttt{pip 24.0} et Terraform validé sans AWS payant). \quad
+5. Si tu hésites sur une question, commence par : \textit{« Très bonne question : dans mon périmètre j'ai appliqué X, et en production à grande échelle on ajouterait Y. »}}
+
+% =====================================================================
+% PARTIE 5 : QCM D'ENTRAINEMENT (20 QUESTIONS)
+% =====================================================================
+\sectionbanner{PARTIE 5 -- QCM d'entraînement (20 questions)}{Entoure une seule réponse par question (A, B, C ou D), puis vérifie avec le corrigé page suivante !}
+
+\begin{enumerate}
+\item \textbf{Que signifie le principe du \textit{Shift Left} en DevSecOps ?}\\
+A) Déplacer la sécurité vers la fin du projet (juste avant la prod)\quad
+B) Intégrer la sécurité le plus tôt possible dans le cycle de vie\quad
+C) Remplacer les tests unitaires par un pare-feu\quad
+D) Sauvegarder le code à gauche du serveur
+
+\item \textbf{Quelle est la différence principale entre SAST et DAST ?}\\
+A) SAST teste en boîte noire ; DAST lit le code source\quad
+B) SAST analyse le code source sans l'exécuter ; DAST attaque l'application en cours d'exécution\quad
+C) SAST vérifie uniquement Docker ; DAST vérifie uniquement Git\quad
+D) Il n'y a aucune différence
+
+\item \textbf{Quel outil de notre projet appartient à la catégorie SCA ?}\\
+A) OWASP ZAP\quad B) Hadolint\quad C) Trivy \texttt{fs}\quad D) Cosign
+
+\item \textbf{À quoi sert le score EPSS par rapport au score CVSS ?}\\
+A) CVSS mesure la vitesse du pipeline ; EPSS mesure la taille de l'image\quad
+B) CVSS mesure la gravité technique ; EPSS estime la probabilité d'exploitation réelle dans les 30 jours\quad
+C) EPSS remplace totalement la base NVD\quad
+D) EPSS détecte les secrets dans Git
+
+\item \textbf{Pourquoi Gitleaks s'exécute-t-il avec \texttt{fetch-depth: 0} ?}\\
+A) Pour accélérer le téléchargement du dépôt\quad
+B) Pour scanner tout l'historique Git, car un secret supprimé reste visible dans les anciens commits\quad
+C) Pour activer l'interface graphique de GitHub\quad
+D) Pour ignorer les fichiers \texttt{.gitignore}
+
+\item \textbf{Dans notre projet, pourquoi avons-nous abandonné \texttt{aquasecurity/trivy-action@0.28.0} ?}\\
+A) Parce que Trivy ne supporte pas Python\quad
+B) Parce qu'il était payant\quad
+C) Suite à l'incident supply chain réel de mars 2026 (tags mutables piratés puis supprimés)\quad
+D) Parce qu'il ne fonctionnait que sous Windows
+
+\item \textbf{Que contient un fichier SBOM au format CycloneDX généré par Syft ?}\\
+A) Les mots de passe de la base de données\quad
+B) L'inventaire exhaustif des composants et librairies embarqués dans l'image\quad
+C) Le rapport d'attaques HTTP de ZAP\quad
+D) Le fichier de configuration Terraform
+
+\item \textbf{Comment fonctionne la signature \textit{keyless OIDC} avec Sigstore Cosign v3 ?}\\
+A) Elle utilise un mot de passe stocké dans le \texttt{README.md}\quad
+B) Elle utilise une clé privée statique commitée dans Git\quad
+C) Le runner s'authentifie par OIDC auprès de Fulcio (certificat éphémère) et inscrit la preuve dans Rekor\quad
+D) Elle désactive toute vérification cryptographique
+
+\item \textbf{Quel est l'avantage principal d'utiliser \texttt{USER 10001:10001} dans notre Dockerfile ?}\\
+A) Doubler la mémoire du conteneur\quad
+B) Éviter d'exécuter l'application en \texttt{root} et utiliser un UID numérique résoluble (Hadolint \texttt{DL3066})\quad
+C) Permettre l'accès SSH au conteneur\quad
+D) Contourner Checkov
+
+\item \textbf{Pourquoi utilisons-nous \texttt{read\_only: true} + \texttt{cap\_drop: ALL} dans \texttt{docker-compose.yml} ?}\\
+A) Pour réduire l'impact d'une compromission (principe du moindre privilège conteneur)\quad
+B) Pour accélérer \texttt{pip install}\quad
+C) Pour rendre les ports publics sur Internet\quad
+D) Pour autoriser l'écriture dans \texttt{/etc/passwd}
+
+\item \textbf{Quel format standard permet de centraliser Semgrep, Trivy et Scorecard dans GitHub Security ?}\\
+A) CSV\quad B) SARIF\quad C) DOCX\quad D) BMP
+
+\item \textbf{Quel est le rôle exact de Checkov dans notre pipeline ?}\\
+A) Tester les injections SQL sur l'API\quad
+B) Analyser le code d'infrastructure déclarative (Terraform, Dockerfile, GitHub Actions)\quad
+C) Générer les captures d'écran LaTeX\quad
+D) Remplacer Flask par Gunicorn
+
+\item \textbf{Quelle stratégie de déploiement consiste à exposer une nouvelle version à seulement 5\,\% des utilisateurs ?}\\
+A) Big Bang\quad B) Canary\quad C) Waterfall\quad D) Force-push
+
+\item \textbf{Pourquoi épinglons-nous les GitHub Actions par commit SHA de 40 caractères ?}\\
+A) Pour rendre le YAML plus joli\quad
+B) Parce qu'un tag Git (ex: \texttt{@v4}) est mutable et peut être détourné, alors qu'un SHA est immuable\quad
+C) Pour désactiver Dependabot\quad
+D) Parce que GitHub interdit les tags
+
+\item \textbf{Que signifie le risque OWASP CI/CD lié à \texttt{permissions: write-all} ?}\\
+A) Principe du moindre privilège violé : un job compromis obtient trop de droits sur le dépôt\quad
+B) Le pipeline tourne plus lentement\quad
+C) Docker ne peut pas se lancer\quad
+D) Les tests pytest sont ignorés
+
+\item \textbf{Quelles vulnérabilités 2026 ont provoqué le vrai blocage de notre Quality Gate (run \texttt{\#17}) ?}\\
+A) Log4Shell et Heartbleed\quad
+B) \texttt{CVE-2026-23949} (\texttt{jaraco.context}) et \texttt{CVE-2026-24049} (\texttt{wheel})\quad
+C) EternalBlue et WannaCry\quad
+D) Spectre et Meltdown
+
+\item \textbf{Quel correctif a éliminé l'alerte Bandit \texttt{B108} dans \texttt{app.py} ?}\\
+A) Ajouter \texttt{debug=True}\\
+B) Utiliser \texttt{os.path.join(tempfile.gettempdir(),}\\
+\hspace*{0.45cm}\texttt{"cloudnotes.db")} au lieu de \texttt{"/tmp/cloudnotes.db"}\\
+C) Utiliser MD5 au lieu de SHA-256\quad
+D) Supprimer SQLite
+
+\item \textbf{Quelle est la réduction totale d'alertes obtenue entre \texttt{v1.0} et \texttt{v2.0} ?}\\
+A) -25\,\% (284 $\rightarrow$ 213)\quad
+B) -50\,\% (284 $\rightarrow$ 142)\quad
+C) -97,9\,\% (284 $\rightarrow$ 6)\quad
+D) -10\,\% (284 $\rightarrow$ 255)
+
+\item \textbf{D'où proviennent les 6 alertes résiduelles (5 MED, 1 LOW)}\\
+\textbf{dans \texttt{after\_trivy\_image.json} ?}\\
+A) De notre code SQL dans \texttt{app.py}\\
+B) De \texttt{pip 24.0} embarqué dans l'image de base Python Alpine\\
+C) De \texttt{CODEOWNERS}\quad
+D) De Gitleaks
+
+\item \textbf{Quelle brique serait la plus pertinente en perspective pour vérifier la signature Cosign dans Kubernetes avant de lancer un Pod ?}\\
+A) Un fichier \texttt{.gitignore}\quad
+B) Un contrôleur d'admission comme OPA Gatekeeper ou Kyverno (avec Argo CD)\quad
+C) Un simple \texttt{print()} Python\quad
+D) Une image \texttt{root} Ubuntu
+\end{enumerate}
+
+% --- CORRIGE PAGE SEPAREE ---
+\clearpage
+\subsection*{Corrigé détaillé du QCM (20 / 20)}
+\addcontentsline{toc}{subsection}{Corrigé détaillé du QCM}
+
+\begin{tabular}{@{}ccp{13.4cm}@{}}
+\toprule
+\textbf{Q} & \textbf{Rép.} & \textbf{Explication courte à retenir} \\
+\midrule
+1 & \textbf{B} & \textit{Shift Left} = déplacer la sécurité à gauche (dès le code/pre-commit/PR) pour réduire le coût de correction. \\
+2 & \textbf{B} & SAST = boîte blanche (statique) ; DAST (ZAP) = boîte noire (application exécutée). \\
+3 & \textbf{C} & SCA = analyse des dépendances tierces et licences (\texttt{Trivy fs}, \texttt{Dependabot}). \\
+4 & \textbf{B} & CVSS = sévérité technique (0--10) ; EPSS = probabilité d'exploitation réelle (0--100\,\%) ; NVD = base de référence. \\
+5 & \textbf{B} & \texttt{fetch-depth: 0} récupère tout l'historique Git pour détecter aussi les secrets supprimés tardivement. \\
+6 & \textbf{C} & Incident réel de mars 2026 : détournement de tags mutables dans \texttt{trivy-action} $\rightarrow$ binaire officiel \texttt{v0.77.0}. \\
+7 & \textbf{B} & SBOM = \textit{Software Bill of Materials} (inventaire CycloneDX/SPDX indispensable face à une CVE type Log4Shell). \\
+8 & \textbf{C} & Signature sans clé statique : GitHub OIDC $\rightarrow$ certificat éphémère Fulcio $\rightarrow$ transparence Rekor. \\
+9 & \textbf{B} & Limite les privilèges en cas de faille applicative ; UID numérique recommandé par Hadolint (\texttt{DL3066}). \\
+10 & \textbf{A} & Surface d'attaque réduite : pas de modification du code, aucune capability Linux (\texttt{tmpfs} isolé pour \texttt{/tmp}). \\
+11 & \textbf{B} & SARIF (\textit{Static Analysis Results Interchange Format}) est le standard ingéré par GitHub Code Scanning. \\
+12 & \textbf{B} & Checkov contrôle les fichiers déclaratifs IaC (\texttt{main.tf}, \texttt{Dockerfile}, workflows GitHub Actions). \\
+13 & \textbf{B} & \textit{Canary} = déploiement progressif à un petit pourcentage ; \textit{blue/green} = deux environnements avec bascule. \\
+14 & \textbf{B} & Un commit SHA de 40 caractères garantit l'immutabilité cryptographique du code de l'action exécutée. \\
+15 & \textbf{A} & On met \texttt{permissions: contents: read} par défaut et on ajoute \texttt{security-events}/\texttt{id-token} uniquement si requis. \\
+16 & \textbf{B} & Deux CVE réelles de 2026 bloquées dans le run \texttt{\#17}, corrigées via upgrade \texttt{jaraco.context}/\texttt{wheel}/\texttt{setuptools}. \\
+17 & \textbf{B} & \texttt{tempfile.gettempdir()} supprime le chemin \texttt{/tmp} codé en dur signalé par Bandit \texttt{B108}. \\
+18 & \textbf{C} & Chiffre réel vérifié : \textbf{284 $\rightarrow$ 6 alertes} (\textbf{-97,9\,\%}), \textbf{0 CRIT/HIGH}. \\
+19 & \textbf{B} & Les 6 alertes restantes (\texttt{5M, 1L}) viennent uniquement de \texttt{pip 24.0} ; correction possible via \texttt{pip >= 26.2.0} ou retrait en runtime. \\
+20 & \textbf{B} & OPA Gatekeeper / Kyverno applique des politiques d'admission Kubernetes vérifiant la signature Cosign avant exécution. \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5cm}
+\infobox{Ton score au QCM}{%
+\textbf{18--20 / 20 :} Tu es prêt pour le 19/20 ! \quad
+\textbf{14--17 / 20 :} Relis juste les explications des questions ratées. \quad
+\textbf{$<$ 14 / 20 :} Relis la Partie 1 et refais le QCM une deuxième fois !}
+
+% =====================================================================
+% PARTIE 6 : AIDE-MEMOIRE EXPRESS (1 PAGE)
+% =====================================================================
+\sectionbanner{PARTIE 6 -- Aide-mémoire express (à relire avant d'entrer)}{La fiche recto ultra-condensée : chiffres clés, commits et réponses rapides}
+
+\subsection*{1. Les 7 chiffres à retenir sans hésiter}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Alertes} & \textbf{CRIT / HIGH} & \textbf{Taille Docker} & \textbf{Pipeline} & \textbf{SAST / SCA / Hadolint} & \textbf{Résiduel} & \textbf{MTTR démo} \\
+\midrule
+\textbf{284 $\rightarrow$ 6} & \textbf{69 $\rightarrow$ 0} & \textbf{209,4 $\rightarrow$ 119,6 MB} & \textbf{8/8 (2m 08s)} & \textbf{0 / 0 / 0} & \textbf{6 (\texttt{pip 24.0})} & \textbf{$\sim$15 min} \\
+\color{okgreen}\textbf{-97,9\,\%} & \color{okgreen}\textbf{-100\,\%} & \color{okgreen}\textbf{-42,9\,\%} & \color{okgreen}\textbf{c07397e} & \color{okgreen}\textbf{100\,\% corrigé} & \color{amberborder}\textbf{5M + 1L} & \color{okgreen}\textbf{Run \#17} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\subsection*{2. Les 4 identifiants Git à connaître}
+\begin{itemize}
+  \item Tag vulnérable : \texttt{v1.0-before-devsecops} \qquad Tag durci : \texttt{v2.0-after-devsecops}
+  \item Preuve \textbf{blocage réel} : run \textbf{\texttt{\#17}} (commit \texttt{9534cd8})
+  \item Preuve \textbf{pipeline final 8/8 vert} : commit \textbf{\texttt{c07397e}} (durée \textbf{2m 08s}, \textbf{6 artifacts})
+  \item Preuve \textbf{rapport + doc} : \texttt{06\_Rapport\_LaTeX\textbackslash main.pdf} (29 pages)
+\end{itemize}
+
+\subsection*{3. Réponses éclair aux 6 questions pièges de M. Hatim Jaadouni}
+\begin{enumerate}
+  \item \textbf{« Pourquoi pas GitLab CI ou SonarQube local ? »} $\rightarrow$ Runners éphémères isolés, zéro serveur lourd, gratuit sur dépôt public pour SARIF, Dependabot, Rulesets, OpenSSF Scorecard et OIDC natif.
+  \item \textbf{« Et si on vous demande demain si vous êtes vulnérable à une nouvelle CVE ? »} $\rightarrow$ Grâce au \textbf{SBOM CycloneDX (Syft)}, j'interroge instantanément la liste exacte des composants sans rebuilder l'image.
+  \item \textbf{« Comment prouvez-vous qu'un attaquant n'a pas modifié votre SBOM ? »} $\rightarrow$ Grâce au bundle \textbf{\texttt{sbom.cdx.sigstore.json}} signé en keyless OIDC (Fulcio + Rekor) et vérifié dans le même job.
+  \item \textbf{« Votre Terraform a-t-il été déployé sur AWS réel ? »} $\rightarrow$ Non, par maîtrise des coûts (pas de compte payant), il est audité statiquement par \textbf{Checkov} ; en revanche, la stack \textbf{Docker Compose} durcie est réellement déployée et attaquée par \textbf{OWASP ZAP}.
+  \item \textbf{« Comment empêcher un développeur de contourner le Quality Gate ? »} $\rightarrow$ Protection de la branche \texttt{main} via \textbf{Ruleset \texttt{protect-main}}, \texttt{CODEOWNERS}, désactivation du bypass admin en équipe, et exécution des contrôles côté serveur.
+  \item \textbf{« Quelle différence entre mode audit et mode enforced ? »} $\rightarrow$ \textit{Audit} (\texttt{exit-code 0}) mesure la dette sans bloquer ; \textit{enforced} (\texttt{exit-code 1}) bloque toute faille \texttt{CRITICAL/HIGH} fixable avant la production.
+\end{enumerate}
+
+\badbox{Règle finale anti-panique}{%
+Ne dis \textbf{jamais} « je ne sais pas » tout sec. Dis : \textit{« Dans ce projet j'ai implémenté [X]. Sur ce point précis en entreprise, on utilise [Y] (ex: HashiCorp Vault, Argo CD, OPA Gatekeeper, DefectDojo) pour compléter la chaîne. »}}
+
+\vspace{0.6cm}
+\begin{center}
+  {\large\bfseries\color{okgreen} Bonne soutenance, Hosni -- tu maîtrises ton projet de bout en bout !}
+\end{center}
+
+\end{document}
