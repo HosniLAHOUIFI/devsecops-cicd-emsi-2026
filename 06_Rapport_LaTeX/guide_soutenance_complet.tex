@@ -141,6 +141,7 @@
         \textbf{Partie 5 :} & \textbf{QCM d'entraînement (20 questions)} + corrigé détaillé \\
         \textbf{Partie 6 :} & Aide-mémoire express (chiffres clés \& questions orales) \\
         \textbf{\color{kobad}Partie 7 :} & \textbf{\color{kobad}Revue FILE BY FILE (Mode « Kifli » ligne par ligne)} \\
+        \textbf{\color{okgreen}Partie 8 :} & \textbf{\color{okgreen}Stratégie « 3 questions décisives », « Pourquoi ? » \& GitHub Actions} \\
       \end{tabular}
       \vspace{6pt}
     \end{minipage}%
@@ -724,6 +725,63 @@ Respiration calme $\rightarrow$ \textbf{1.} Dis le rôle du fichier en 1 phrase 
 \vspace{0.5cm}
 \begin{center}
   {\large\bfseries\color{okgreen} Bonne soutenance, Hosni -- même en mode « Kifli », tu connais CHAQUE ligne !}
+\end{center}
+
+% =====================================================================
+% PARTIE 8 : STRATEGIE "3 QUESTIONS DECISIVES", "POURQUOI ?" & GITHUB ACTIONS
+% =====================================================================
+\sectionbanner{PARTIE 8 -- Stratégie « 3 questions décisives » \& « Pourquoi ? »}{Retour terrain : convaincre dès les 2--3 premières questions, justifier chaque choix et maîtriser GitHub Actions}
+
+\infobox{Le secret psychologique de la soutenance (retour terrain)}{%
+Si tu réponds \textbf{avec assurance, structure et clarté aux 2 ou 3 premières questions} — surtout sur \textit{« Pourquoi as-tu choisi X ? »} et sur \textit{ce que signifie un élément dans GitHub Actions} — M. Hatim Jaadouni comprend immédiatement que tu maîtrises ton projet et \textbf{ne pousse pas l'interrogatoire plus loin} !\\
+\textbf{Formule gagnante en 10 secondes :} \textit{« J'ai choisi [Outil] pour [Raison 1] et [Raison 2], ce qui évite [Risque] — et la preuve concrète est ici dans [Onglet/Fichier]. »}}
+
+\subsection{« Pourquoi as-tu choisi...? » -- Les 10 justifications prêtes}
+{\small\begin{longtable}{@{}p{3.4cm}p{5.0cm}p{7.6cm}@{}}
+\toprule
+\textbf{Question} & \textbf{Réponse courte (à dire)} & \textbf{Argument bonus (si il creuse)} \\
+\midrule
+\endhead
+Pourquoi \textbf{Python / Flask} ? & Léger, rapide à développer/conteneuriser, lisible et très bien couvert par les scanners DevSecOps (\texttt{Bandit}, \texttt{Semgrep}, \texttt{Flake8}, \texttt{Pytest}). & Servir Flask avec \textbf{Gunicorn} (WSGI prod) + SQLite intégré évite un serveur DB lourd qui plante ; en entreprise on branche PostgreSQL via la même variable d'environnement \texttt{DB\_PATH/URL}. \\
+Pourquoi \textbf{SQLite} ? & Base relationnelle SQL réelle (qui permet de démontrer une vraie \textbf{SQLi} puis sa correction paramétrée) sans surcharger la RAM du runner. & Isolée par test grâce à \texttt{tmp\_path} + \texttt{monkeypatch}, et stockée sur \texttt{tmpfs /tmp} avec \texttt{read\_only: true}. \\
+Pourquoi \textbf{GitHub Actions} ? & Runners \textbf{éphémères isolés}, zéro serveur local lourd (vs Jenkins/GitLab CE), gratuit en dépôt public pour Code Scanning \textbf{SARIF}, \textbf{Dependabot}, \textbf{Rulesets}, \textbf{OpenSSF Scorecard} et \textbf{OIDC} natif. & Plus facile à auditer et reproduire en direct : un seul bouton \texttt{Run workflow}. \\
+Pourquoi \textbf{Docker + Alpine multi-stage} ? & Reproductibilité totale Windows $\rightarrow$ Linux CI, et image finale minimale sans outils de build (\textbf{209,4 $\rightarrow$ 119,6 MB, -42,9\,\%}). & Moins de paquets = moins de CVE (\textbf{249 $\rightarrow$ 6}). \\
+Pourquoi \textbf{Gitleaks} (binaire) ? & Détecte clés/tokens par patterns et entropie sur \textbf{tout l'historique Git} (\texttt{fetch-depth: 0}) et tourne aussi en \texttt{pre-commit}. & Binaire officiel : gratuit même en organisation, zéro dépendance à une Action tierce. \\
+Pourquoi \textbf{Bandit + Semgrep} ? & Complémentaires : \textbf{Bandit} est ultra-rapide et ciblé Python (AST), \textbf{Semgrep} apporte des règles sémantiques \textbf{OWASP Top 10} et l'export \textbf{SARIF}. & Zéro angle mort entre failles Python bas niveau (\texttt{B108}, \texttt{B324}) et failles web OWASP. \\
+Pourquoi \textbf{Trivy v0.77.0} (binaire) ? & Tout-en-un : scanne les dépendances (\texttt{fs}), les \textbf{licences}, et les images Docker (\texttt{image}). & Suite à l'\textbf{incident supply chain réel de mars 2026} sur \texttt{trivy-action@0.28.0}, le binaire officiel élimine le risque de tag détourné. \\
+Pourquoi \textbf{Syft + Cosign OIDC} ? & \textbf{Syft} génère le \textbf{SBOM CycloneDX} (inventaire complet) ; \textbf{Cosign v3} le signe \textbf{sans clé privée statique} (OIDC + Fulcio + Rekor). & Évite le vol de clé statique dans GitHub Secrets et prouve l'origine exacte du build (SLSA). \\
+Pourquoi \textbf{Terraform + Checkov} ? & \textbf{Terraform} décrit une infrastructure cloud AWS reproductible et durcie ; \textbf{Checkov} la vérifie avant tout déploiement. & On évite les coûts AWS payants tout en prouvant la conformité IaC ; Docker Compose lui est réellement exécuté en staging. \\
+Pourquoi \textbf{OWASP ZAP Baseline} ? & Scan \textbf{DAST} dynamique automatisé rapide ($\sim$1 min) qui teste l'application \textbf{en cours d'exécution} (en-têtes CSP, cookies, XSS). & Complète le SAST : détecte des failles HTTP invisibles dans le code statique seul. \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Si M. Jaadouni ouvre \textbf{GitHub Actions} : quoi dire sur chaque écran ?}
+\begin{tabular}{@{}p{4.0cm}p{12.4cm}@{}}
+\toprule
+\textbf{Élément cliqué} & \textbf{Ce que ça veut dire (en 1 phrase claire)} \\
+\midrule
+\textbf{Onglet \texttt{Actions}} & Liste tous les runs exécutés automatiquement à chaque \texttt{git push}, Pull Request, planning Dependabot ou clic manuel (\texttt{workflow\_dispatch}). \\
+\textbf{Graphe des 8 jobs} & Montre la parallélisation : Phase 1 + 2 + 3 tournent en même temps ; Phase 4 attend Phase 1 (\texttt{needs: ci-base}) ; Phase 6 attend les 7 autres (\texttt{if: always()}). \\
+\textbf{Run rouge \texttt{\#17}} & Preuve réelle de blocage du Quality Gate (\texttt{CVE-2026-23949}, \texttt{CVE-2026-24049}, Bandit \texttt{B108}, Hadolint). \\
+\textbf{Run vert \texttt{c07397e}} & Preuve finale \textbf{8/8 jobs verts en 2m 08s} après remédiation, avec \textbf{6 artifacts} téléchargeables. \\
+\textbf{Artifacts (en bas)} & Preuves archivées de chaque run : \texttt{report-gitleaks}, \texttt{report-sast}, \texttt{report-trivy-fs}, \texttt{report-container-sbom-cosign} (avec \texttt{sbom.cdx.json} + \texttt{sigstore.json}), \texttt{report-iac-checkov}, \texttt{report-dast-zap}. \\
+\textbf{\texttt{Security $\rightarrow$ Code scanning}} & Centralisation automatique des alertes au format \textbf{SARIF} avec une \texttt{category} distincte par outil (\texttt{semgrep}, \texttt{trivy-fs}, \texttt{trivy-image}, \texttt{scorecard}). \\
+\textbf{\texttt{Pull requests} (Dependabot)} & PR ouvertes automatiquement par le bot \textbf{Dependabot} dès qu'une dépendance (\texttt{pip}, \texttt{docker}, \texttt{actions}) a une mise à jour sécurité. \\
+\textbf{\texttt{OpenSSF Scorecard}} & Deuxième workflow indépendant qui note la santé sécurité de notre dépôt (SHA-pinning, permissions, protection de branche). \\
+\textbf{\texttt{Annotations} (warnings Node 20)} & Simplement un avis de dépréciation interne GitHub sur Node 20 dans les runners — \textbf{aucune erreur} de sécurité ni d'échec de job. \\
+\bottomrule
+\end{tabular}
+
+\badbox{Vérification OBLIGATOIRE avant d'entrer en salle (GitHub doit tout contenir !)}{%
+Fais bien \texttt{git push} dans ton PowerShell, puis rafraîchis GitHub (\texttt{F5}) et vérifie que tu vois :\\
+\textbf{[1]} Les 6 dossiers (\texttt{01\_App\_Demo} jusqu'à \textbf{\texttt{06\_Rapport\_LaTeX}} avec \texttt{main.pdf}) \quad
+\textbf{[2]} Le \texttt{README.md} mis à jour avec le tableau \texttt{284 $\rightarrow$ 6} \quad
+\textbf{[3]} L'onglet \texttt{Actions} vert (\texttt{8/8}) + le run rouge \texttt{\#17} \quad
+\textbf{[4]} L'onglet \texttt{Security} (SARIF) \& \texttt{Settings $\rightarrow$ Rules} (\texttt{protect-main}).}
+
+\vspace{0.4cm}
+\begin{center}
+  {\large\bfseries\color{okgreen} Maîtrise les 3 premières réponses avec le sourire -- tu vas décrocher une énorme note !}
 \end{center}
 
 \end{document}
