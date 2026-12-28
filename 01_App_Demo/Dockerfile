@@ -1,11 +1,11 @@
 # Stage 1: builder
-FROM python:3.11-alpine AS builder
+FROM python:3.15-alpine AS builder
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # Stage 2: runtime minimal et durci
-FROM python:3.11-alpine
+FROM python:3.15-alpine
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DB_PATH=/tmp/cloudnotes.db
