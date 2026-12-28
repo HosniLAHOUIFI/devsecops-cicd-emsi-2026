@@ -3,4 +3,4 @@ Werkzeug==3.1.9
 Jinja2==3.1.6
 requests==2.34.2
 urllib3==2.8.1
-gunicorn==23.0.0
+gunicorn==27.0.1
